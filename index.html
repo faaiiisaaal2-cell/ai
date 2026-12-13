@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="فيصل" />
-  <title>مُتقِن فيصل الشامل | جميع المناهج والدروس والمراحل والجامعات</title>
+  <title>مُتقِن فيصل الشامل | الإجابة المباشرة</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -239,7 +239,7 @@
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
-    textarea { min-height: 140px; resize: vertical; }
+    textarea { min-height: 130px; resize: vertical; }
 
     .upload-zone {
       margin-top: 12px;
@@ -320,32 +320,32 @@
     .demo-btn { border-color: rgba(16, 185, 129, 0.45); color: var(--success); }
 
     .result-card { margin-top: 22px; display: none; }
-    .result-card.visible { display: block; animation: fadeSlide 0.28s ease; }
+    .result-card.visible { display: block; animation: fadeSlide 0.25s ease; }
 
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .loader-box { display: none; padding: 28px 16px; text-align: center; color: var(--text-secondary); }
+    .loader-box { display: none; padding: 24px 16px; text-align: center; color: var(--text-secondary); }
     .loader-box.active { display: block; }
 
     .spinner {
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       border: 3.5px solid var(--border);
       border-top-color: var(--accent);
       border-radius: 50%;
-      margin: 0 auto 12px;
-      animation: spin 0.8s linear infinite;
+      margin: 0 auto 10px;
+      animation: spin 0.75s linear infinite;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .solution-body { font-size: 1rem; color: var(--text-primary); }
-    .solution-body p { margin-bottom: 10px; }
-    .solution-body ul, .solution-body ol { padding-right: 22px; margin-bottom: 12px; }
-    .solution-body li { margin-bottom: 6px; }
+    .solution-body { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+    .solution-body p { margin-bottom: 8px; }
+    .solution-body ul, .solution-body ol { padding-right: 22px; margin-bottom: 10px; }
+    .solution-body li { margin-bottom: 4px; }
 
     .solution-body pre {
       direction: ltr;
@@ -354,12 +354,13 @@
       padding: 14px;
       border-radius: 12px;
       overflow-x: auto;
-      margin: 12px 0;
+      margin: 10px 0;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.86rem;
+      font-weight: 400;
     }
 
-    .katex-display { direction: ltr; overflow-x: auto; padding: 8px 0; }
+    .katex-display { direction: ltr; overflow-x: auto; padding: 6px 0; }
 
     .sidebar { display: grid; gap: 18px; }
     .sci-calc { display: grid; gap: 10px; direction: ltr; }
@@ -497,8 +498,8 @@
       <div class="brand">
         <div class="brand-logo">ف</div>
         <div>
-          <span class="brand-title">مُتقِن فيصل الشامل <span class="brand-badge">إصدار فيصل الذكي</span></span>
-          <span class="brand-sub">شامل لجميع المناهج الدراسية والجامعات والفصول والدروس • تطوير: فيصل</span>
+          <span class="brand-title">مُتقِن فيصل الشامل <span class="brand-badge">إجابة فورية</span></span>
+          <span class="brand-sub">إجابة مباشرة بدون تفصيلات • تطوير: فيصل</span>
         </div>
       </div>
 
@@ -514,14 +515,14 @@
       <section class="card input-card">
         <div class="card-header">
           <h1 class="card-title">حدّد المنهج والمرحلة والمادة والدرس</h1>
-          <span class="badge-verified">الإجابة المباشرة فقط</span>
+          <span class="badge-verified">الإجابة فقط</span>
         </div>
 
         <div class="modes-bar" id="modesBar">
           <button type="button" class="mode-pill active" data-mode="solve">الإجابة فقط</button>
-          <button type="button" class="mode-pill" data-mode="summarize">ملخص مباشر</button>
-          <button type="button" class="mode-pill" data-mode="quiz">أسئلة وأجوبة</button>
-          <button type="button" class="mode-pill" data-mode="research">مادة بحثية</button>
+          <button type="button" class="mode-pill" data-mode="summarize">الخلاصة فقط</button>
+          <button type="button" class="mode-pill" data-mode="quiz">الأسئلة والأجوبة</button>
+          <button type="button" class="mode-pill" data-mode="research">النص المباشر</button>
           <button type="button" class="mode-pill" data-mode="code">الكود فقط</button>
         </div>
 
@@ -714,9 +715,10 @@
   </div>
 
   <script>
-    const HISTORY_KEY = "faisal_mutqin_history_v7";
+    const HISTORY_KEY = "faisal_mutqin_history_v8";
     const API_KEY_STORAGE = "mutqin_gemini_api_key_v1";
     const DEFAULT_ENV_KEY = "";
+    const MODEL_NAME = "gemini-3.5-flash-lite";
 
     const SUBJECTS_CATALOG = {
       "الرياضيات (عام، متقدم، وجامعي)": [
@@ -777,31 +779,31 @@
         title: "الإجابة",
         btn: "اعطني الإجابة فقط",
         placeholder: "اكتب سؤالك هنا ليظهر الناتج مباشرة، أو الصق صورة المسألة (Ctrl+V)...",
-        instruction: "أعطِ الإجابة المباشرة الصحيحة فقط دون أي مقدمات أو عناوين أو شرح إضافي أو عبارات ترحيب أو خاتمة."
+        instruction: "اكتب الإجابة النهائية المباشرة فقط بدون أي خطوات أو شرح أو مقدمات أو عناوين أو عبارات إضافية."
       },
       summarize: {
-        title: "الملخص المباشر",
-        btn: "اعطني الملخص فقط",
+        title: "الخلاصة",
+        btn: "اعطني الخلاصة فقط",
         placeholder: "الصق النص المطلوب تلخيصه مباشرة...",
-        instruction: "أعطِ ملخصاً مباشراً ومختصراً للنقاط الأساسية فقط دون مقدمات أو تعليقات جانبية."
+        instruction: "اكتب الخلاصة المباشرة فقط في نقاط مختصرة دون مقدمات أو تعليقات."
       },
       quiz: {
         title: "الأسئلة والأجوبة",
         btn: "اعطني الأسئلة والأجوبة فقط",
         placeholder: "اكتب الموضوع لإنشاء أسئلة وأجوبة مباشرة...",
-        instruction: "أعطِ الأسئلة مع أجوبتها مباشرة فقط دون مقدمات أو شرح زائد."
+        instruction: "اكتب السؤال متبوعاً بإجابته المباشرة فقط دون مقدمات أو شرح زائد."
       },
       research: {
-        title: "المادة البحثية",
-        btn: "اعطني المادة البحثية فقط",
+        title: "النص المباشر",
+        btn: "اعطني النص المباشر فقط",
         placeholder: "اكتب العنوان أو المحور المطلوب...",
-        instruction: "أعطِ النص العلمي المطلوب مباشرة فقط دون مقدمات إنشائية أو حشو."
+        instruction: "اكتب المطلوب مباشرة فقط دون مقدمات أو حشو."
       },
       code: {
         title: "الكود فقط",
         btn: "اعطني الكود فقط",
         placeholder: "اكتب المطلوب برمجته أو الصق الكود...",
-        instruction: "أعطِ الكود الصحيح الجاهز فقط دون مقدمات أو شرح مطوّل."
+        instruction: "اكتب الكود النهائي الصحيح فقط دون أي شرح أو مقدمات."
       }
     };
 
@@ -1178,7 +1180,7 @@
       const subject = els.subjectSelect.value;
       const modeCfg = MODE_CONFIG[currentMode];
 
-      const systemPrompt = `أنت مساعد أكاديمي يقدّم الإجابة المباشرة فقط بأعلى دقة علمية حسب المنهج والمرحلة والمادة والدرس. لا تكتب أي مقدمة أو شرح زائد أو عناوين أو تعليقات غير مطلوبة؛ اكتب الإجابة المطلوبة فقط. استخدم LaTeX للمعادلات ($...$ و $$...$$) وكتل الكود عند الحاجة.`;
+      const systemPrompt = `أنت أداة إجابة فورية. اكتب الإجابة النهائية المباشرة فقط بدون أي شرح أو خطوات أو مقدمات أو عناوين أو تعليقات. استخدم LaTeX للمعادلات ($...$ و $$...$$) وكتل الكود عند الحاجة.`;
 
       const userText = `السياق: ${curriculum} | ${level} | ${term} | ${subject} | ${effectiveLesson}
 التعليمات: ${modeCfg.instruction}
@@ -1201,7 +1203,7 @@ ${question || effectiveLesson}`;
       els.solutionBody.innerHTML = "";
 
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`;
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1209,26 +1211,28 @@ ${question || effectiveLesson}`;
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: [{ role: "user", parts: userParts }],
             generationConfig: {
-              temperature: 0.1
+              temperature: 0.05
             }
           })
         });
 
         const data = await response.json();
         if (!response.ok) {
-          throw new Error((data.error && data.error.message) || "تعذر الاتصال بالخادم");
+          const msg = (data.error && data.error.message) || "تعذر الاتصال بالخادم";
+          throw new Error(msg);
         }
 
         const answerText = data?.candidates?.[0]?.content?.parts
           ?.filter((p) => p.text)
           .map((p) => p.text)
           .join("\n")
-          .trim() || "لم يتم استلام إجابة، حاول مرة أخرى.";
+          .trim() || "لم يتم استلام إجابة";
 
         renderSolution(answerText);
         saveToHistory(`${curriculum} • ${subject} • ${effectiveLesson}`, question || effectiveLesson, answerText);
       } catch (err) {
-        els.solutionBody.innerHTML = `<p style="color: var(--danger); font-weight: 700;">حدث خطأ أثناء المعالجة: ${err.message}</p>`;
+        const errMsg = err && err.message ? err.message : "خطأ غير معروف";
+        els.solutionBody.innerHTML = `<p style="color: var(--danger); font-weight: 700;">${errMsg.replace(/</g, "&lt;")}</p>`;
       } finally {
         els.loaderBox.classList.remove("active");
         els.solveBtn.disabled = false;
