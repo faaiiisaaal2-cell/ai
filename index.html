@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="فيصل" />
-  <title>مُتقِن فيصل الشامل | الإجابة المباشرة</title>
+  <title>مُتقِن فيصل الشامل | الإجابة المباشرة لكل الأسئلة</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -345,7 +345,7 @@
     .solution-body { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
     .solution-body p { margin-bottom: 8px; }
     .solution-body ul, .solution-body ol { padding-right: 22px; margin-bottom: 10px; }
-    .solution-body li { margin-bottom: 4px; }
+    .solution-body li { margin-bottom: 6px; }
 
     .solution-body pre {
       direction: ltr;
@@ -499,7 +499,7 @@
         <div class="brand-logo">ف</div>
         <div>
           <span class="brand-title">مُتقِن فيصل الشامل <span class="brand-badge">إجابة فورية</span></span>
-          <span class="brand-sub">إجابة مباشرة بدون تفصيلات • تطوير: فيصل</span>
+          <span class="brand-sub">إجابة مباشرة لكل الأسئلة بدون تفصيلات • تطوير: فيصل</span>
         </div>
       </div>
 
@@ -515,7 +515,7 @@
       <section class="card input-card">
         <div class="card-header">
           <h1 class="card-title">حدّد المنهج والمرحلة والمادة والدرس</h1>
-          <span class="badge-verified">الإجابة فقط</span>
+          <span class="badge-verified">كل الأسئلة</span>
         </div>
 
         <div class="modes-bar" id="modesBar">
@@ -589,13 +589,13 @@
         </div>
 
         <div class="field-group">
-          <label for="questionInput">نص السؤال أو المسألة</label>
-          <textarea id="questionInput" placeholder="اكتب سؤالك هنا ليظهر الناتج مباشرة، أو الصق صورة المسألة (Ctrl+V)..."></textarea>
+          <label for="questionInput">نص الأسئلة أو المسائل</label>
+          <textarea id="questionInput" placeholder="اكتب سؤالاً أو عدة أسئلة هنا، أو الصق صورة تحتوي على أكثر من سؤال (Ctrl+V)..."></textarea>
         </div>
 
         <div class="upload-zone" id="uploadZone">
           <input type="file" id="imageInput" accept="image/*" hidden />
-          <div class="upload-text">اضغط لرفع صورة الواجب / الكتاب / المحاضرة أو اسحبها هنا</div>
+          <div class="upload-text">اضغط لرفع صورة تحتوي على سؤال أو عدة أسئلة أو اسحبها هنا</div>
         </div>
 
         <div class="image-preview-wrap" id="previewWrap">
@@ -604,7 +604,7 @@
         </div>
 
         <div class="action-bar">
-          <button type="button" class="solve-btn" id="solveBtn">اعطني الإجابة فقط</button>
+          <button type="button" class="solve-btn" id="solveBtn">اعطني إجابات كل الأسئلة فقط</button>
           <button type="button" class="demo-btn" id="demoBtn">تجربة فورية (بدون مفتاح)</button>
           <button type="button" class="clear-btn" id="clearBtn">مسح الحقول</button>
         </div>
@@ -612,7 +612,7 @@
 
       <section class="card result-card" id="resultCard">
         <div class="card-header no-print">
-          <h2 class="card-title" id="resultTitle">الإجابة</h2>
+          <h2 class="card-title" id="resultTitle">الإجابات</h2>
           <div class="nav-actions">
             <button type="button" class="icon-btn" id="copySolutionBtn">نسخ النص</button>
             <button type="button" class="icon-btn" id="printSolutionBtn">حفظ PDF / طباعة</button>
@@ -621,7 +621,7 @@
 
         <div class="loader-box" id="loaderBox">
           <div class="spinner"></div>
-          <div>جاري استخراج الإجابة...</div>
+          <div>جاري استخراج إجابات جميع الأسئلة...</div>
         </div>
 
         <div class="solution-body" id="solutionBody"></div>
@@ -715,7 +715,7 @@
   </div>
 
   <script>
-    const HISTORY_KEY = "faisal_mutqin_history_v8";
+    const HISTORY_KEY = "faisal_mutqin_history_v9";
     const API_KEY_STORAGE = "mutqin_gemini_api_key_v1";
     const DEFAULT_ENV_KEY = "";
     const MODEL_NAME = "gemini-3.5-flash-lite";
@@ -776,34 +776,34 @@
 
     const MODE_CONFIG = {
       solve: {
-        title: "الإجابة",
-        btn: "اعطني الإجابة فقط",
-        placeholder: "اكتب سؤالك هنا ليظهر الناتج مباشرة، أو الصق صورة المسألة (Ctrl+V)...",
-        instruction: "اكتب الإجابة النهائية المباشرة فقط بدون أي خطوات أو شرح أو مقدمات أو عناوين أو عبارات إضافية."
+        title: "الإجابات",
+        btn: "اعطني إجابات كل الأسئلة فقط",
+        placeholder: "اكتب سؤالاً أو عدة أسئلة هنا، أو الصق صورة تحتوي على أكثر من سؤال (Ctrl+V)...",
+        instruction: "أجب عن كل سؤال موجود في الصورة أو النص بالكامل دون استثناء. اكتب رقم كل سؤال متبوعاً بإجابته النهائية المباشرة فقط بدون شرح أو خطوات أو مقدمات."
       },
       summarize: {
         title: "الخلاصة",
         btn: "اعطني الخلاصة فقط",
-        placeholder: "الصق النص المطلوب تلخيصه مباشرة...",
-        instruction: "اكتب الخلاصة المباشرة فقط في نقاط مختصرة دون مقدمات أو تعليقات."
+        placeholder: "الصق النص أو ارفع صورة لتلخيص كل ما فيها مباشرة...",
+        instruction: "لخّص كل سؤال أو فقرة في نقاط مباشرة مختصرة دون مقدمات أو تعليقات."
       },
       quiz: {
         title: "الأسئلة والأجوبة",
         btn: "اعطني الأسئلة والأجوبة فقط",
         placeholder: "اكتب الموضوع لإنشاء أسئلة وأجوبة مباشرة...",
-        instruction: "اكتب السؤال متبوعاً بإجابته المباشرة فقط دون مقدمات أو شرح زائد."
+        instruction: "اكتب كل سؤال متبوعاً بإجابته المباشرة فقط دون مقدمات أو شرح زائد."
       },
       research: {
         title: "النص المباشر",
         btn: "اعطني النص المباشر فقط",
         placeholder: "اكتب العنوان أو المحور المطلوب...",
-        instruction: "اكتب المطلوب مباشرة فقط دون مقدمات أو حشو."
+        instruction: "اكتب المطلوب لكل بند مباشرة فقط دون مقدمات أو حشو."
       },
       code: {
         title: "الكود فقط",
         btn: "اعطني الكود فقط",
         placeholder: "اكتب المطلوب برمجته أو الصق الكود...",
-        instruction: "اكتب الكود النهائي الصحيح فقط دون أي شرح أو مقدمات."
+        instruction: "اكتب الكود النهائي الصحيح لكل مسألة مرقماً فقط دون أي شرح أو مقدمات."
       }
     };
 
@@ -1147,13 +1147,12 @@
     });
 
     els.demoBtn.addEventListener("click", () => {
-      const q = els.questionInput.value.trim() || "2x + 6 = 14";
-      const sampleMd = "$$x = 4$$";
+      const sampleMd = "1. $x = 4$\n2. $y = 10$";
       els.resultCard.classList.add("visible");
       els.loaderBox.classList.remove("active");
       renderSolution(sampleMd);
-      saveToHistory("تجربة فورية", q, sampleMd);
-      showToast("تم عرض الإجابة المباشرة");
+      saveToHistory("تجربة فورية", "أكثر من سؤال", sampleMd);
+      showToast("تم عرض إجابات الأسئلة");
     });
 
     els.solveBtn.addEventListener("click", async () => {
@@ -1163,7 +1162,7 @@
       const effectiveLesson = customLesson || selectedLesson;
 
       if (!question && !selectedImageBase64 && !customLesson) {
-        showToast("اكتب سؤالك أو اسم الدرس أو ارفع صورة أولاً");
+        showToast("اكتب الأسئلة أو ارفع صورة تحتوي عليها أولاً");
         return;
       }
 
@@ -1180,12 +1179,11 @@
       const subject = els.subjectSelect.value;
       const modeCfg = MODE_CONFIG[currentMode];
 
-      const systemPrompt = `أنت أداة إجابة فورية. اكتب الإجابة النهائية المباشرة فقط بدون أي شرح أو خطوات أو مقدمات أو عناوين أو تعليقات. استخدم LaTeX للمعادلات ($...$ و $$...$$) وكتل الكود عند الحاجة.`;
+      const systemPrompt = `أنت أداة إجابة فورية لجميع الأسئلة. افحص الصورة أو النص بالكامل واستخرج كل سؤال مهما كان عدده، ثم اكتب رقم السؤال متبوعاً بالإجابة النهائية المباشرة فقط لكل سؤال دون أي شرح أو خطوات أو مقدمات أو عناوين أو تعليقات. استخدم LaTeX للمعادلات ($...$ و $$...$$) وكتل الكود عند الحاجة.`;
 
       const userText = `السياق: ${curriculum} | ${level} | ${term} | ${subject} | ${effectiveLesson}
 التعليمات: ${modeCfg.instruction}
-المدخل:
-${question || effectiveLesson}`;
+${question ? "النص:\n" + question : "أجب عن جميع الأسئلة الموجودة في الصورة بالترتيب."}`;
 
       const userParts = [{ text: userText }];
       if (selectedImageBase64 && selectedImageMime) {
@@ -1229,7 +1227,7 @@ ${question || effectiveLesson}`;
           .trim() || "لم يتم استلام إجابة";
 
         renderSolution(answerText);
-        saveToHistory(`${curriculum} • ${subject} • ${effectiveLesson}`, question || effectiveLesson, answerText);
+        saveToHistory(`${curriculum} • ${subject} • ${effectiveLesson}`, question || "صورة متعددة الأسئلة", answerText);
       } catch (err) {
         const errMsg = err && err.message ? err.message : "خطأ غير معروف";
         els.solutionBody.innerHTML = `<p style="color: var(--danger); font-weight: 700;">${errMsg.replace(/</g, "&lt;")}</p>`;
@@ -1243,7 +1241,7 @@ ${question || effectiveLesson}`;
       if (!lastRawMarkdown) return;
       try {
         await navigator.clipboard.writeText(lastRawMarkdown);
-        showToast("تم نسخ الإجابة");
+        showToast("تم نسخ الإجابات");
       } catch {
         showToast("تعذر النسخ التلقائي");
       }
