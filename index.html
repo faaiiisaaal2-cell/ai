@@ -716,7 +716,7 @@
   </div>
 
   <script>
-    const HISTORY_KEY = "faisal_mutqin_history_v5";
+    const HISTORY_KEY = "faisal_mutqin_history_v6";
     const API_KEY_STORAGE = "mutqin_gemini_api_key_v1";
     const DEFAULT_ENV_KEY = "";
 
@@ -919,7 +919,6 @@
       els.apiModal.classList.remove("open");
     });
 
-    // الآلة الحاسبة العلمية
     els.angleModeBtn.addEventListener("click", () => {
       isDegMode = !isDegMode;
       els.angleModeBtn.textContent = isDegMode ? "DEG" : "RAD";
@@ -1152,7 +1151,6 @@
       showToast("تم مسح السجل");
     });
 
-    // تجربة فورية بدون مفتاح API
     els.demoBtn.addEventListener("click", () => {
       const curriculum = els.curriculumSelect.value;
       const level = els.levelSelect.value;
@@ -1241,7 +1239,7 @@ ${question || `اشرح وحل كل ما يتعلق بدرس "${effectiveLesson}
       els.solutionBody.innerHTML = "";
 
       try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -1249,8 +1247,7 @@ ${question || `اشرح وحل كل ما يتعلق بدرس "${effectiveLesson}
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: [{ role: "user", parts: userParts }],
             generationConfig: {
-              temperature: 0.15,
-              thinkingConfig: { thinkingBudget: 4096 }
+              temperature: 0.15
             }
           })
         });
