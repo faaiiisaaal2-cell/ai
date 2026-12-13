@@ -342,9 +342,7 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .solution-body { font-size: 0.98rem; color: var(--text-primary); }
-    .solution-body h2, .solution-body h3 { margin: 18px 0 8px; color: #60a5fa; font-size: 1.08rem; }
-    body.light-mode .solution-body h2, body.light-mode .solution-body h3 { color: #1d4ed8; }
+    .solution-body { font-size: 1rem; color: var(--text-primary); }
     .solution-body p { margin-bottom: 10px; }
     .solution-body ul, .solution-body ol { padding-right: 22px; margin-bottom: 12px; }
     .solution-body li { margin-bottom: 6px; }
@@ -516,15 +514,15 @@
       <section class="card input-card">
         <div class="card-header">
           <h1 class="card-title">حدّد المنهج والمرحلة والمادة والدرس</h1>
-          <span class="badge-verified">تحقق ذاتي 5 مراحل</span>
+          <span class="badge-verified">الإجابة المباشرة فقط</span>
         </div>
 
         <div class="modes-bar" id="modesBar">
-          <button type="button" class="mode-pill active" data-mode="solve">حل الواجبات بدقة</button>
-          <button type="button" class="mode-pill" data-mode="summarize">شرح وتلخيص الدروس</button>
-          <button type="button" class="mode-pill" data-mode="quiz">صانع الاختبارات</button>
-          <button type="button" class="mode-pill" data-mode="research">البحوث والتقارير</button>
-          <button type="button" class="mode-pill" data-mode="code">البرمجة والهندسة</button>
+          <button type="button" class="mode-pill active" data-mode="solve">الإجابة فقط</button>
+          <button type="button" class="mode-pill" data-mode="summarize">ملخص مباشر</button>
+          <button type="button" class="mode-pill" data-mode="quiz">أسئلة وأجوبة</button>
+          <button type="button" class="mode-pill" data-mode="research">مادة بحثية</button>
+          <button type="button" class="mode-pill" data-mode="code">الكود فقط</button>
         </div>
 
         <div class="curriculum-grid">
@@ -590,8 +588,8 @@
         </div>
 
         <div class="field-group">
-          <label for="questionInput">نص السؤال، المسألة، أو محتوى الدرس المطلوب</label>
-          <textarea id="questionInput" placeholder="اكتب سؤالك أو نص الدرس هنا، أو الصق صورة المسألة مباشرة (Ctrl+V)..."></textarea>
+          <label for="questionInput">نص السؤال أو المسألة</label>
+          <textarea id="questionInput" placeholder="اكتب سؤالك هنا ليظهر الناتج مباشرة، أو الصق صورة المسألة (Ctrl+V)..."></textarea>
         </div>
 
         <div class="upload-zone" id="uploadZone">
@@ -605,7 +603,7 @@
         </div>
 
         <div class="action-bar">
-          <button type="button" class="solve-btn" id="solveBtn">تنفيذ وتدقيق النتيجة الآن</button>
+          <button type="button" class="solve-btn" id="solveBtn">اعطني الإجابة فقط</button>
           <button type="button" class="demo-btn" id="demoBtn">تجربة فورية (بدون مفتاح)</button>
           <button type="button" class="clear-btn" id="clearBtn">مسح الحقول</button>
         </div>
@@ -613,7 +611,7 @@
 
       <section class="card result-card" id="resultCard">
         <div class="card-header no-print">
-          <h2 class="card-title" id="resultTitle">الإجابة الأكاديمية المُدقّقة</h2>
+          <h2 class="card-title" id="resultTitle">الإجابة</h2>
           <div class="nav-actions">
             <button type="button" class="icon-btn" id="copySolutionBtn">نسخ النص</button>
             <button type="button" class="icon-btn" id="printSolutionBtn">حفظ PDF / طباعة</button>
@@ -622,7 +620,7 @@
 
         <div class="loader-box" id="loaderBox">
           <div class="spinner"></div>
-          <div>جاري التفكير العميق، تحليل المعطيات، ومطابقة المنهج والدرس والتحقق من الدقة...</div>
+          <div>جاري استخراج الإجابة...</div>
         </div>
 
         <div class="solution-body" id="solutionBody"></div>
@@ -716,7 +714,7 @@
   </div>
 
   <script>
-    const HISTORY_KEY = "faisal_mutqin_history_v6";
+    const HISTORY_KEY = "faisal_mutqin_history_v7";
     const API_KEY_STORAGE = "mutqin_gemini_api_key_v1";
     const DEFAULT_ENV_KEY = "";
 
@@ -776,39 +774,34 @@
 
     const MODE_CONFIG = {
       solve: {
-        title: "الحل النموذجي المُدقّق خطوة بخطوة",
-        btn: "حل الواجب وتحقق من النتيجة",
-        placeholder: "اكتب سؤال الواجب أو المسألة هنا، أو الصق صورة الورقة (Ctrl+V)...",
-        instruction: `حل السؤال بدقة أكاديمية صارمة مطابقة للمنهج والدرس المحددين وفق الأقسام الخمسة:
-### 1. تحليل المعطيات والمطلوب
-### 2. القانون أو القاعدة أو المفهوم المعتمد في الدرس
-### 3. خطوات الحل بالتفصيل
-### 4. التحقق العكسي ومراجعة الوحدات والأرقام
-### 5. النتيجة النهائية`
+        title: "الإجابة",
+        btn: "اعطني الإجابة فقط",
+        placeholder: "اكتب سؤالك هنا ليظهر الناتج مباشرة، أو الصق صورة المسألة (Ctrl+V)...",
+        instruction: "أعطِ الإجابة المباشرة الصحيحة فقط دون أي مقدمات أو عناوين أو شرح إضافي أو عبارات ترحيب أو خاتمة."
       },
       summarize: {
-        title: "شرح وتلخيص الدرس أو المحاضرة",
-        btn: "شرح وتلخيص الدرس بالكامل",
-        placeholder: "اكتب عنوان الدرس أو الصق نص المحاضرة...",
-        instruction: `اشرح ولخّص الدرس أو المحاضرة بأسلوب أكاديمي واضح وشامل مع جدول لأهم المفاهيم وأمثلة توضيحية.`
+        title: "الملخص المباشر",
+        btn: "اعطني الملخص فقط",
+        placeholder: "الصق النص المطلوب تلخيصه مباشرة...",
+        instruction: "أعطِ ملخصاً مباشراً ومختصراً للنقاط الأساسية فقط دون مقدمات أو تعليقات جانبية."
       },
       quiz: {
-        title: "الاختبار التجريبي ونموذج الإجابة",
-        btn: "إنشاء اختبار تدريبي شامل على الدرس",
-        placeholder: "اكتب اسم الدرس أو الصق محتواه لإنشاء أسئلة اختبار عليه...",
-        instruction: `أنشئ اختباراً تدريبياً متكاملاً يغطي الدرس والمرحلة المحددين مع نموذج الإجابات الكامل.`
+        title: "الأسئلة والأجوبة",
+        btn: "اعطني الأسئلة والأجوبة فقط",
+        placeholder: "اكتب الموضوع لإنشاء أسئلة وأجوبة مباشرة...",
+        instruction: "أعطِ الأسئلة مع أجوبتها مباشرة فقط دون مقدمات أو شرح زائد."
       },
       research: {
-        title: "المسودة الأكاديمية للبحث أو التقرير",
-        btn: "إعداد البحث أو التقرير الأكاديمي",
-        placeholder: "اكتب موضوع البحث أو التقرير ومحاوره...",
-        instruction: `أعدّ بحثاً أو تقريراً أكاديمياً منسقاً بلغة فصحى رصينة مع المقدمة والإشكالية والمحاور والخاتمة والمراجع.`
+        title: "المادة البحثية",
+        btn: "اعطني المادة البحثية فقط",
+        placeholder: "اكتب العنوان أو المحور المطلوب...",
+        instruction: "أعطِ النص العلمي المطلوب مباشرة فقط دون مقدمات إنشائية أو حشو."
       },
       code: {
-        title: "تحليل الكود البرمجي والهندسي",
-        btn: "فحص وحل وشرح الكود الآن",
-        placeholder: "الصق الكود البرمجي أو اكتب المسألة البرمجية...",
-        instruction: `حلّل الكود أو المسألة البرمجية بدقة مع توضيح الأخطاء والكود الصحيح وشرح الخطوات.`
+        title: "الكود فقط",
+        btn: "اعطني الكود فقط",
+        placeholder: "اكتب المطلوب برمجته أو الصق الكود...",
+        instruction: "أعطِ الكود الصحيح الجاهز فقط دون مقدمات أو شرح مطوّل."
       }
     };
 
@@ -1152,36 +1145,13 @@
     });
 
     els.demoBtn.addEventListener("click", () => {
-      const curriculum = els.curriculumSelect.value;
-      const level = els.levelSelect.value;
-      const subject = els.subjectSelect.value;
-      const lesson = els.customLessonInput.value.trim() || els.lessonSelect.value;
-      const q = els.questionInput.value.trim() || "أوجد قيمة x في المعادلة 2x + 6 = 14 وتحقق من الناتج";
-
-      const sampleMd = `### 1. تحليل المعطيات والمطلوب
-* **المنهج والمرحلة:** ${curriculum} — ${level}
-* **المادة والدرس:** ${subject} — ${lesson}
-* **النص المدخل:** \`${q.replace(/`/g, "")}\`
-
-### 2. القاعدة المعتمدة
-عزل المتغير عبر إجراء العمليات العكسية على طرفي المعادلة للحفاظ على توازنها.
-
-### 3. خطوات الحل بالتفصيل
-$$2x + 6 = 14$$
-$$2x = 14 - 6 = 8$$
-$$x = \\frac{8}{2} = 4$$
-
-### 4. التحقق العكسي
-بالتعويض عن $x = 4$ في المعادلة الأصلية: $2(4) + 6 = 8 + 6 = 14$ (متطابق تماماً).
-
-### 5. النتيجة النهائية
-> هذه معاينة فورية بدون مفتاح API. لإرسال أي سؤال حي أو صورة مباشرة، أدخل مفتاح Gemini API من زر **مفتاح API** بالأعلى.`;
-
+      const q = els.questionInput.value.trim() || "2x + 6 = 14";
+      const sampleMd = "$$x = 4$$";
       els.resultCard.classList.add("visible");
       els.loaderBox.classList.remove("active");
       renderSolution(sampleMd);
-      saveToHistory(`${curriculum} • تجربة فورية`, q, sampleMd);
-      showToast("تم تشغيل المعاينة الفورية بنجاح");
+      saveToHistory("تجربة فورية", q, sampleMd);
+      showToast("تم عرض الإجابة المباشرة");
     });
 
     els.solveBtn.addEventListener("click", async () => {
@@ -1208,20 +1178,12 @@ $$x = \\frac{8}{2} = 4$$
       const subject = els.subjectSelect.value;
       const modeCfg = MODE_CONFIG[currentMode];
 
-      const systemPrompt = `أنت "مُتقِن فيصل الشامل"، منصة أكاديمية وموسوعة تعليمية متكاملة من تطوير فيصل، تغطي جميع المناهج الدراسية والجامعية والفصول والدروس بلا استثناء.
-التزم بأقصى درجات الدقة العلمية، وعدم التخمين عند نقص المعطيات، وتقديم شرح مفصل ومرتب يتطابق حرفياً مع المنهج والمرحلة والدرس المحددين، واستخدم صيغ LaTeX للمعادلات ($...$ و $$...$$) وكتل الأكواد البرمجية الواضحة.`;
+      const systemPrompt = `أنت مساعد أكاديمي يقدّم الإجابة المباشرة فقط بأعلى دقة علمية حسب المنهج والمرحلة والمادة والدرس. لا تكتب أي مقدمة أو شرح زائد أو عناوين أو تعليقات غير مطلوبة؛ اكتب الإجابة المطلوبة فقط. استخدم LaTeX للمعادلات ($...$ و $$...$$) وكتل الكود عند الحاجة.`;
 
-      const userText = `المنهج / النظام التعليمي: ${curriculum}
-المرحلة / الصف / المستوى الدراسي: ${level}
-الفصل الدراسي: ${term}
-المادة / التخصص الدراسي: ${subject}
-الدرس / الموضوع: ${effectiveLesson}
-
-المطلوب تنفيذه:
-${modeCfg.instruction}
-
-النص / السؤال المدخل:
-${question || `اشرح وحل كل ما يتعلق بدرس "${effectiveLesson}" في مادة "${subject}" لمرحلة "${level}" (${curriculum}) بدقة شاملة.`}`;
+      const userText = `السياق: ${curriculum} | ${level} | ${term} | ${subject} | ${effectiveLesson}
+التعليمات: ${modeCfg.instruction}
+المدخل:
+${question || effectiveLesson}`;
 
       const userParts = [{ text: userText }];
       if (selectedImageBase64 && selectedImageMime) {
@@ -1247,7 +1209,7 @@ ${question || `اشرح وحل كل ما يتعلق بدرس "${effectiveLesson}
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: [{ role: "user", parts: userParts }],
             generationConfig: {
-              temperature: 0.15
+              temperature: 0.1
             }
           })
         });
@@ -1260,7 +1222,8 @@ ${question || `اشرح وحل كل ما يتعلق بدرس "${effectiveLesson}
         const answerText = data?.candidates?.[0]?.content?.parts
           ?.filter((p) => p.text)
           .map((p) => p.text)
-          .join("\n") || "لم يتم استلام إجابة، حاول مرة أخرى.";
+          .join("\n")
+          .trim() || "لم يتم استلام إجابة، حاول مرة أخرى.";
 
         renderSolution(answerText);
         saveToHistory(`${curriculum} • ${subject} • ${effectiveLesson}`, question || effectiveLesson, answerText);
@@ -1276,7 +1239,7 @@ ${question || `اشرح وحل كل ما يتعلق بدرس "${effectiveLesson}
       if (!lastRawMarkdown) return;
       try {
         await navigator.clipboard.writeText(lastRawMarkdown);
-        showToast("تم نسخ الإجابة بالكامل");
+        showToast("تم نسخ الإجابة");
       } catch {
         showToast("تعذر النسخ التلقائي");
       }
