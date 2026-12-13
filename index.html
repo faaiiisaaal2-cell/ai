@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="فيصل" />
-  <title>مُتقِن فيصل الشامل | الإجابة المباشرة لكل الأسئلة</title>
+  <title>مُتقِن فيصل الشامل | إجابة كل سؤال مرقّمة</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -239,7 +239,7 @@
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
-    textarea { min-height: 130px; resize: vertical; }
+    textarea { min-height: 120px; resize: vertical; }
 
     .upload-zone {
       margin-top: 12px;
@@ -263,16 +263,33 @@
       overflow: hidden;
       border: 1px solid var(--border);
       background: #000;
-      max-height: 240px;
+      max-height: 260px;
     }
 
     .image-preview-wrap.active { display: block; }
-    .image-preview-wrap img { width: 100%; max-height: 240px; object-fit: contain; display: block; }
+    .image-preview-wrap img { width: 100%; max-height: 260px; object-fit: contain; display: block; }
 
-    .remove-img-btn {
+    .img-toolbar {
       position: absolute;
       top: 10px;
       left: 10px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .rotate-img-btn {
+      background: rgba(37, 99, 235, 0.92);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-img-btn {
       background: rgba(239, 68, 68, 0.92);
       color: #fff;
       border: 0;
@@ -499,7 +516,7 @@
         <div class="brand-logo">ف</div>
         <div>
           <span class="brand-title">مُتقِن فيصل الشامل <span class="brand-badge">إجابة فورية</span></span>
-          <span class="brand-sub">إجابة مباشرة لكل الأسئلة بدون تفصيلات • تطوير: فيصل</span>
+          <span class="brand-sub">إجابة مباشرة لكل سؤال مرقّمة بدون تفصيلات • تطوير: فيصل</span>
         </div>
       </div>
 
@@ -600,7 +617,10 @@
 
         <div class="image-preview-wrap" id="previewWrap">
           <img id="previewImg" alt="معاينة الصورة المرفقة" />
-          <button type="button" class="remove-img-btn" id="removeImgBtn">حذف الصورة</button>
+          <div class="img-toolbar">
+            <button type="button" class="rotate-img-btn" id="rotateImgBtn">تدوير 90°</button>
+            <button type="button" class="remove-img-btn" id="removeImgBtn">حذف الصورة</button>
+          </div>
         </div>
 
         <div class="action-bar">
@@ -715,7 +735,7 @@
   </div>
 
   <script>
-    const HISTORY_KEY = "faisal_mutqin_history_v9";
+    const HISTORY_KEY = "faisal_mutqin_history_v10";
     const API_KEY_STORAGE = "mutqin_gemini_api_key_v1";
     const DEFAULT_ENV_KEY = "";
     const MODEL_NAME = "gemini-3.5-flash-lite";
@@ -779,13 +799,13 @@
         title: "الإجابات",
         btn: "اعطني إجابات كل الأسئلة فقط",
         placeholder: "اكتب سؤالاً أو عدة أسئلة هنا، أو الصق صورة تحتوي على أكثر من سؤال (Ctrl+V)...",
-        instruction: "أجب عن كل سؤال موجود في الصورة أو النص بالكامل دون استثناء. اكتب رقم كل سؤال متبوعاً بإجابته النهائية المباشرة فقط بدون شرح أو خطوات أو مقدمات."
+        instruction: "أجب عن كل سؤال مرئي في الصورة أو النص مهما كان عدده. ضع كل إجابة في سطر مستقل برقم السؤال متبوعاً بالإجابة القصيرة المباشرة فقط دون شرح أو خطوات أو مقدمات."
       },
       summarize: {
         title: "الخلاصة",
         btn: "اعطني الخلاصة فقط",
         placeholder: "الصق النص أو ارفع صورة لتلخيص كل ما فيها مباشرة...",
-        instruction: "لخّص كل سؤال أو فقرة في نقاط مباشرة مختصرة دون مقدمات أو تعليقات."
+        instruction: "لخّص كل سؤال أو فقرة مرقّمة في سطر مباشر مختصر فقط دون مقدمات أو تعليقات."
       },
       quiz: {
         title: "الأسئلة والأجوبة",
@@ -797,7 +817,7 @@
         title: "النص المباشر",
         btn: "اعطني النص المباشر فقط",
         placeholder: "اكتب العنوان أو المحور المطلوب...",
-        instruction: "اكتب المطلوب لكل بند مباشرة فقط دون مقدمات أو حشو."
+        instruction: "اكتب المطلوب لكل بند مرقّم مباشرة فقط دون مقدمات أو حشو."
       },
       code: {
         title: "الكود فقط",
@@ -810,6 +830,7 @@
     let currentMode = "solve";
     let selectedImageBase64 = null;
     let selectedImageMime = null;
+    let currentDataUrl = null;
     let lastRawMarkdown = "";
     let isDegMode = true;
     let lastCalcResult = "0";
@@ -834,6 +855,7 @@
       imageInput: document.getElementById("imageInput"),
       previewWrap: document.getElementById("previewWrap"),
       previewImg: document.getElementById("previewImg"),
+      rotateImgBtn: document.getElementById("rotateImgBtn"),
       removeImgBtn: document.getElementById("removeImgBtn"),
       solveBtn: document.getElementById("solveBtn"),
       demoBtn: document.getElementById("demoBtn"),
@@ -1016,6 +1038,14 @@
       }
     });
 
+    function setImageFromDataUrl(dataUrl, mime) {
+      currentDataUrl = dataUrl;
+      selectedImageMime = mime || "image/jpeg";
+      selectedImageBase64 = dataUrl.split(",")[1];
+      els.previewImg.src = dataUrl;
+      els.previewWrap.classList.add("active");
+    }
+
     function handleImageFile(file) {
       if (!file || !file.type.startsWith("image/")) {
         showToast("يرجى اختيار ملف صورة صالح");
@@ -1023,14 +1053,29 @@
       }
       const reader = new FileReader();
       reader.onload = () => {
-        selectedImageMime = file.type;
-        selectedImageBase64 = reader.result.split(",")[1];
-        els.previewImg.src = reader.result;
-        els.previewWrap.classList.add("active");
+        setImageFromDataUrl(reader.result, file.type);
         showToast("تم إرفاق الصورة بنجاح");
       };
       reader.readAsDataURL(file);
     }
+
+    els.rotateImgBtn.addEventListener("click", () => {
+      if (!currentDataUrl) return;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.height;
+        canvas.height = img.width;
+        const ctx = canvas.getContext("2d");
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(Math.PI / 2);
+        ctx.drawImage(img, -img.width / 2, -img.height / 2);
+        const rotatedUrl = canvas.toDataURL("image/jpeg", 0.92);
+        setImageFromDataUrl(rotatedUrl, "image/jpeg");
+        showToast("تم تدوير الصورة 90°");
+      };
+      img.src = currentDataUrl;
+    });
 
     els.uploadZone.addEventListener("click", () => els.imageInput.click());
     els.imageInput.addEventListener("change", (e) => {
@@ -1061,6 +1106,7 @@
     els.removeImgBtn.addEventListener("click", () => {
       selectedImageBase64 = null;
       selectedImageMime = null;
+      currentDataUrl = null;
       els.imageInput.value = "";
       els.previewImg.src = "";
       els.previewWrap.classList.remove("active");
@@ -1151,7 +1197,7 @@
       els.resultCard.classList.add("visible");
       els.loaderBox.classList.remove("active");
       renderSolution(sampleMd);
-      saveToHistory("تجربة فورية", "أكثر من سؤال", sampleMd);
+      saveToHistory("تجربة فورية", "عدة أسئلة", sampleMd);
       showToast("تم عرض إجابات الأسئلة");
     });
 
@@ -1179,11 +1225,11 @@
       const subject = els.subjectSelect.value;
       const modeCfg = MODE_CONFIG[currentMode];
 
-      const systemPrompt = `أنت أداة إجابة فورية لجميع الأسئلة. افحص الصورة أو النص بالكامل واستخرج كل سؤال مهما كان عدده، ثم اكتب رقم السؤال متبوعاً بالإجابة النهائية المباشرة فقط لكل سؤال دون أي شرح أو خطوات أو مقدمات أو عناوين أو تعليقات. استخدم LaTeX للمعادلات ($...$ و $$...$$) وكتل الكود عند الحاجة.`;
+      const systemPrompt = `أنت أداة إجابة فورية لجميع الأسئلة. افحص الصورة أو النص كاملاً بدقة مهما كان عدد الأسئلة أو اتجاه الصورة، ولا تكتفِ بسؤال واحد أبداً. اكتب رقم كل سؤال متبوعاً بالإجابة القصيرة المباشرة فقط في سطر مستقل دون أي شرح أو خطوات أو مقدمات أو عناوين أو تعليقات.`;
 
       const userText = `السياق: ${curriculum} | ${level} | ${term} | ${subject} | ${effectiveLesson}
 التعليمات: ${modeCfg.instruction}
-${question ? "النص:\n" + question : "أجب عن جميع الأسئلة الموجودة في الصورة بالترتيب."}`;
+${question ? "النص:\n" + question : "أجب عن كل سؤال ظاهر في الصورة بالترتيب في سطر مستقل برقم السؤال والإجابة المباشرة فقط."}`;
 
       const userParts = [{ text: userText }];
       if (selectedImageBase64 && selectedImageMime) {
@@ -1227,7 +1273,7 @@ ${question ? "النص:\n" + question : "أجب عن جميع الأسئلة ا�
           .trim() || "لم يتم استلام إجابة";
 
         renderSolution(answerText);
-        saveToHistory(`${curriculum} • ${subject} • ${effectiveLesson}`, question || "صورة متعددة الأسئلة", answerText);
+        saveToHistory(`${curriculum} • ${subject} • ${effectiveLesson}`, question || "صورة أسئلة", answerText);
       } catch (err) {
         const errMsg = err && err.message ? err.message : "خطأ غير معروف";
         els.solutionBody.innerHTML = `<p style="color: var(--danger); font-weight: 700;">${errMsg.replace(/</g, "&lt;")}</p>`;
