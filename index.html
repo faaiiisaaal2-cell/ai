@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="فيصل" />
+  <title>مُتقِن فيصل الشامل | جميع المناهج والدروس والمراحل والجامعات</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <style>
+    :root {
+      --bg-main: #060a12;
+      --bg-card: #0f172a;
+      --bg-elevated: #172136;
+      --border: #263450;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #8b5cf6;
+      --accent-glow: rgba(59, 130, 246, 0.28);
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius-lg: 22px;
+      --radius-md: 13px;
+      --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    body.light-mode {
+      --bg-main: #edf2f7;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --border: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --accent-glow: rgba(37, 99, 235, 0.14);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Cairo", system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.13), transparent 34%),
+        radial-gradient(circle at 88% 85%, rgba(139, 92, 246, 0.11), transparent 36%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.75;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(6, 10, 18, 0.86);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 22px;
+    }
+
+    body.light-mode .navbar { background: rgba(255, 255, 255, 0.9); }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.3rem;
+      box-shadow: 0 8px 22px var(--accent-glow);
+    }
+
+    .brand-title { font-size: 1.18rem; font-weight: 900; }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      margin-right: 6px;
+    }
+
+    .brand-sub { font-size: 0.78rem; color: var(--text-secondary); display: block; margin-top: -3px; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .icon-btn {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 22px auto;
+      padding: 0 18px 36px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 22px;
+      align-items: start;
+      flex: 1;
+    }
+
+    @media (max-width: 1020px) { .container { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-title { font-size: 1.04rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+
+    .badge-verified {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+    }
+
+    .modes-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+    @media (max-width: 760px) { .modes-bar { grid-template-columns: repeat(2, 1fr); } }
+
+    .mode-pill {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .mode-pill:hover { border-color: var(--accent); color: var(--text-primary); }
+
+    .mode-pill.active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(139, 92, 246, 0.22));
+      border-color: var(--accent);
+      color: var(--text-primary);
+      box-shadow: 0 6px 18px var(--accent-glow);
+    }
+
+    .curriculum-grid, .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 680px) { .curriculum-grid, .lessons-grid { grid-template-columns: 1fr; } }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    select, input[type="password"], input[type="text"], textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 0.92rem;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    textarea { min-height: 140px; resize: vertical; }
+
+    .upload-zone {
+      margin-top: 12px;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      text-align: center;
+      background: var(--bg-elevated);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover { border-color: var(--accent); background: var(--accent-glow); }
+    .upload-text { font-size: 0.85rem; color: var(--text-secondary); font-weight: 700; }
+
+    .image-preview-wrap {
+      display: none;
+      margin-top: 12px;
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      max-height: 240px;
+    }
+
+    .image-preview-wrap.active { display: block; }
+    .image-preview-wrap img { width: 100%; max-height: 240px; object-fit: contain; display: block; }
+
+    .remove-img-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(239, 68, 68, 0.92);
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-bar { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+    .solve-btn {
+      flex: 1;
+      min-width: 200px;
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 10px 26px var(--accent-glow);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .solve-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .solve-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .demo-btn, .clear-btn {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .demo-btn { border-color: rgba(16, 185, 129, 0.45); color: var(--success); }
+
+    .result-card { margin-top: 22px; display: none; }
+    .result-card.visible { display: block; animation: fadeSlide 0.28s ease; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .loader-box { display: none; padding: 28px 16px; text-align: center; color: var(--text-secondary); }
+    .loader-box.active { display: block; }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3.5px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .solution-body { font-size: 0.98rem; color: var(--text-primary); }
+    .solution-body h2, .solution-body h3 { margin: 18px 0 8px; color: #60a5fa; font-size: 1.08rem; }
+    body.light-mode .solution-body h2, body.light-mode .solution-body h3 { color: #1d4ed8; }
+    .solution-body p { margin-bottom: 10px; }
+    .solution-body ul, .solution-body ol { padding-right: 22px; margin-bottom: 12px; }
+    .solution-body li { margin-bottom: 6px; }
+
+    .solution-body pre {
+      direction: ltr;
+      text-align: left;
+      background: #0d1117;
+      padding: 14px;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 12px 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.86rem;
+    }
+
+    .katex-display { direction: ltr; overflow-x: auto; padding: 8px 0; }
+
+    .sidebar { display: grid; gap: 18px; }
+    .sci-calc { display: grid; gap: 10px; direction: ltr; }
+
+    .calc-screen {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .calc-screen input {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1rem;
+      color: var(--text-primary);
+      box-shadow: none !important;
+    }
+
+    .calc-res-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .calc-out {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--success);
+      overflow-x: auto;
+    }
+
+    .calc-pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+
+    .c-key {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .c-key:hover { border-color: var(--accent); background: rgba(59, 130, 246, 0.15); }
+    .c-key.op { color: #60a5fa; }
+    .c-key.danger { color: var(--danger); }
+    .c-key.eq { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border: 0; }
+
+    .history-list { display: grid; gap: 8px; max-height: 310px; overflow-y: auto; }
+
+    .history-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .history-item:hover { border-color: var(--accent); }
+    .history-meta { font-size: 0.72rem; font-weight: 700; color: var(--accent); }
+    .history-q { font-size: 0.83rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+    .footer-credits {
+      text-align: center;
+      padding: 18px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .footer-credits span { color: var(--accent); font-weight: 900; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      place-items: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 60;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media print {
+      .navbar, .input-card, .sidebar, .footer-credits, .no-print { display: none !important; }
+      .container { display: block; margin: 0; padding: 0; }
+      .result-card { display: block !important; box-shadow: none; border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-logo">ف</div>
+        <div>
+          <span class="brand-title">مُتقِن فيصل الشامل <span class="brand-badge">إصدار فيصل الذكي</span></span>
+          <span class="brand-sub">شامل لجميع المناهج الدراسية والجامعات والفصول والدروس • تطوير: فيصل</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="themeBtn">الوضع النهاري</button>
+        <button type="button" class="icon-btn" id="apiSettingsBtn">مفتاح API</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div>
+      <section class="card input-card">
+        <div class="card-header">
+          <h1 class="card-title">حدّد المنهج والمرحلة والمادة والدرس</h1>
+          <span class="badge-verified">تحقق ذاتي 5 مراحل</span>
+        </div>
+
+        <div class="modes-bar" id="modesBar">
+          <button type="button" class="mode-pill active" data-mode="solve">حل الواجبات بدقة</button>
+          <button type="button" class="mode-pill" data-mode="summarize">شرح وتلخيص الدروس</button>
+          <button type="button" class="mode-pill" data-mode="quiz">صانع الاختبارات</button>
+          <button type="button" class="mode-pill" data-mode="research">البحوث والتقارير</button>
+          <button type="button" class="mode-pill" data-mode="code">البرمجة والهندسة</button>
+        </div>
+
+        <div class="curriculum-grid">
+          <div class="field-group">
+            <label for="curriculumSelect">المنهج / النظام التعليمي</label>
+            <select id="curriculumSelect">
+              <option value="المنهج السعودي (التعليم العام والمسارات والجامعات)">المنهج السعودي (العام، المسارات، والجامعات)</option>
+              <option value="المناهج الخليجية">المناهج الخليجية الموحدة</option>
+              <option value="المنهج المصري">المنهج المصري</option>
+              <option value="المنهج الأردني والشامي">المنهج الأردني والشامي</option>
+              <option value="المناهج العربية الشاملة">جميع المناهج العربية</option>
+              <option value="المنهج الأمريكي (SAT / AP / Common Core)">المنهج الأمريكي (SAT / AP)</option>
+              <option value="المنهج البريطاني (IGCSE / A-Level)">المنهج البريطاني (IGCSE / A-Level)</option>
+              <option value="البكالوريا الدولية (IB)">البكالوريا الدولية (IB)</option>
+              <option value="المناهج الجامعية والتخصصات الأكاديمية">المناهج الجامعية والتخصصات</option>
+              <option value="شامل لكل المناهج">شامل لجميع المناهج</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="levelSelect">المرحلة / الصف / المستوى الدراسي</label>
+            <select id="levelSelect">
+              <option value="المرحلة الجامعية (البكالوريوس)">الجامعات — البكالوريوس</option>
+              <option value="السنة التحضيرية الجامعية">السنة التحضيرية الجامعية</option>
+              <option value="الدراسات العليا (ماجستير / دكتوراه)">الدراسات العليا</option>
+              <option value="الثانوي — الصف الثالث الثانوي">الثانوي — الصف الثالث الثانوي</option>
+              <option value="الثانوي — الصف الثاني الثانوي">الثانوي — الصف الثاني الثانوي</option>
+              <option value="الثانوي — الصف الأول الثانوي">الثانوي — الصف الأول الثانوي</option>
+              <option value="المرحلة المتوسطة (أول - ثالث متوسط)">المرحلة المتوسطة</option>
+              <option value="المرحلة الابتدائية (أول - سادس ابتدائي)">المرحلة الابتدائية</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="curriculum-grid">
+          <div class="field-group">
+            <label for="termSelect">الفصل الدراسي</label>
+            <select id="termSelect">
+              <option value="جميع الفصول الدراسية">جميع الفصول الدراسية</option>
+              <option value="الفصل الدراسي الأول">الفصل الدراسي الأول</option>
+              <option value="الفصل الدراسي الثاني">الفصل الدراسي الثاني</option>
+              <option value="الفصل الدراسي الثالث">الفصل الدراسي الثالث</option>
+              <option value="الفصل الصيفي">الفصل الصيفي</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="subjectSelect">المادة / التخصص الدراسي</label>
+            <select id="subjectSelect"></select>
+          </div>
+        </div>
+
+        <div class="lessons-grid">
+          <div class="field-group">
+            <label for="lessonSelect">الدرس / الوحدة / المقرر</label>
+            <select id="lessonSelect"></select>
+          </div>
+
+          <div class="field-group">
+            <label for="customLessonInput">أو اكتب اسم الدرس / رقم الصفحة حرفياً</label>
+            <input type="text" id="customLessonInput" placeholder="اكتب اسم أي درس أو موضوع غير موجود بالقائمة..." />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="questionInput">نص السؤال، المسألة، أو محتوى الدرس المطلوب</label>
+          <textarea id="questionInput" placeholder="اكتب سؤالك أو نص الدرس هنا، أو الصق صورة المسألة مباشرة (Ctrl+V)..."></textarea>
+        </div>
+
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="imageInput" accept="image/*" hidden />
+          <div class="upload-text">اضغط لرفع صورة الواجب / الكتاب / المحاضرة أو اسحبها هنا</div>
+        </div>
+
+        <div class="image-preview-wrap" id="previewWrap">
+          <img id="previewImg" alt="معاينة الصورة المرفقة" />
+          <button type="button" class="remove-img-btn" id="removeImgBtn">حذف الصورة</button>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="solve-btn" id="solveBtn">تنفيذ وتدقيق النتيجة الآن</button>
+          <button type="button" class="demo-btn" id="demoBtn">تجربة فورية (بدون مفتاح)</button>
+          <button type="button" class="clear-btn" id="clearBtn">مسح الحقول</button>
+        </div>
+      </section>
+
+      <section class="card result-card" id="resultCard">
+        <div class="card-header no-print">
+          <h2 class="card-title" id="resultTitle">الإجابة الأكاديمية المُدقّقة</h2>
+          <div class="nav-actions">
+            <button type="button" class="icon-btn" id="copySolutionBtn">نسخ النص</button>
+            <button type="button" class="icon-btn" id="printSolutionBtn">حفظ PDF / طباعة</button>
+          </div>
+        </div>
+
+        <div class="loader-box" id="loaderBox">
+          <div class="spinner"></div>
+          <div>جاري التفكير العميق، تحليل المعطيات، ومطابقة المنهج والدرس والتحقق من الدقة...</div>
+        </div>
+
+        <div class="solution-body" id="solutionBody"></div>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-header" style="margin-bottom: 10px;">
+          <h3 class="card-title">الآلة الحاسبة العلمية</h3>
+          <button type="button" class="icon-btn" id="angleModeBtn" style="padding: 4px 10px; font-size: 0.75rem;">DEG</button>
+        </div>
+
+        <div class="sci-calc">
+          <div class="calc-screen">
+            <input type="text" id="calcInput" placeholder="0" autocomplete="off" />
+            <div class="calc-res-row">
+              <span class="calc-out" id="calcOut">= 0</span>
+              <button type="button" class="icon-btn" id="copyCalcBtn" style="padding: 3px 9px; font-size: 0.72rem; font-family: 'Cairo', sans-serif;">نسخ</button>
+            </div>
+          </div>
+
+          <div class="calc-pad" id="calcPad">
+            <button type="button" class="c-key op" data-ins="sin(">sin</button>
+            <button type="button" class="c-key op" data-ins="cos(">cos</button>
+            <button type="button" class="c-key op" data-ins="tan(">tan</button>
+            <button type="button" class="c-key op" data-ins="log(">log</button>
+            <button type="button" class="c-key op" data-ins="ln(">ln</button>
+
+            <button type="button" class="c-key op" data-ins="sqrt(">√</button>
+            <button type="button" class="c-key op" data-ins="^">x^y</button>
+            <button type="button" class="c-key op" data-ins="(">(</button>
+            <button type="button" class="c-key op" data-ins=")">)</button>
+            <button type="button" class="c-key danger" data-act="clear">AC</button>
+
+            <button type="button" class="c-key" data-ins="7">7</button>
+            <button type="button" class="c-key" data-ins="8">8</button>
+            <button type="button" class="c-key" data-ins="9">9</button>
+            <button type="button" class="c-key op" data-ins="/">÷</button>
+            <button type="button" class="c-key danger" data-act="back">⌫</button>
+
+            <button type="button" class="c-key" data-ins="4">4</button>
+            <button type="button" class="c-key" data-ins="5">5</button>
+            <button type="button" class="c-key" data-ins="6">6</button>
+            <button type="button" class="c-key op" data-ins="*">×</button>
+            <button type="button" class="c-key op" data-ins="pi">π</button>
+
+            <button type="button" class="c-key" data-ins="1">1</button>
+            <button type="button" class="c-key" data-ins="2">2</button>
+            <button type="button" class="c-key" data-ins="3">3</button>
+            <button type="button" class="c-key op" data-ins="-">-</button>
+            <button type="button" class="c-key op" data-ins="e">e</button>
+
+            <button type="button" class="c-key" data-ins="0">0</button>
+            <button type="button" class="c-key" data-ins=".">.</button>
+            <button type="button" class="c-key op" data-ins="%">%</button>
+            <button type="button" class="c-key op" data-ins="+">+</button>
+            <button type="button" class="c-key eq" data-act="eval">=</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">سجل جلساتك السابقة</h3>
+          <button type="button" class="icon-btn" id="clearHistoryBtn" style="padding: 4px 10px; font-size: 0.75rem;">مسح</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div style="font-size: 0.82rem; color: var(--text-secondary);">لا توجد جلسات محفوظة بعد.</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer-credits">
+    جميع الحقوق محفوظة © 2026 — تصميم وتطوير وبرمجة: <span>فيصل</span> | منصة مُتقِن الأكاديمية الشاملة
+  </footer>
+
+  <div class="modal-backdrop" id="apiModal">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom: 0;">
+        <h3 class="card-title">إعداد مفتاح Gemini API</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn">إغلاق</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--text-secondary);">
+        أدخل مفتاح Gemini API الخاص بك من <a href="https://aistudio.google.com/" target="_blank" rel="noopener" style="color: var(--accent);">Google AI Studio</a>، أو أغلقه واستخدم زر <strong>تجربة فورية (بدون مفتاح)</strong> لاختبار الصفحة فوراً.
+      </p>
+      <input type="password" id="apiKeyInput" placeholder="AIzaSy..." dir="ltr" />
+      <button type="button" class="solve-btn" id="saveApiKeyBtn">حفظ المفتاح</button>
+    </div>
+  </div>
+
+  <script>
+    const HISTORY_KEY = "faisal_mutqin_history_v5";
+    const API_KEY_STORAGE = "mutqin_gemini_api_key_v1";
+    const DEFAULT_ENV_KEY = "";
+
+    const SUBJECTS_CATALOG = {
+      "الرياضيات (عام، متقدم، وجامعي)": [
+        "الأعداد والعمليات الحسابية والكسور والنسب والتناسب",
+        "الجبر: المعادلات والمتباينات وكثيرات الحدود والتحليل",
+        "الدوال والقطوع المخروطية والمتجهات والمصفوفات",
+        "النهايات والاتصال والاشتقاق والتكامل (Calculus)",
+        "المعادلات التفاضلية والجبر الخطي والاحتمالات والإحصاء",
+        "درس آخر / موضوع محدد يدوياً"
+      ],
+      "الفيزياء": [
+        "القياس والوحدات والحركة وقوانين نيوتن",
+        "الشغل والطاقة والزخم والحركة الدورانية والموائع",
+        "الحرارة والديناميكا الحرارية والموجات والضوء",
+        "الكهرباء والمغناطيسية والفيزياء الحديثة",
+        "درس آخر / موضوع محدد يدوياً"
+      ],
+      "الكيمياء": [
+        "التركيب الذري والجدول الدوري والروابط الكيميائية",
+        "الحسابات الكيميائية والمول وحالات المادة والمحاليل",
+        "الاتزان الكيميائي والأحماض والقواعد والكيمياء الكهربائية",
+        "الكيمياء العضوية والحيوية",
+        "درس آخر / موضوع محدد يدوياً"
+      ],
+      "الأحياء والعلوم العامة": [
+        "الخلية والانقسام الخلوي والتمثيل الغذائي",
+        "الوراثة والـ DNA وتصنيف الكائنات والبيئة",
+        "تشريح ووظائف أعضاء جسم الإنسان والأحياء الدقيقة",
+        "درس آخر / موضوع محدد يدوياً"
+      ],
+      "اللغة العربية (النحو، الصرف، البلاغة، الأدب)": [
+        "أقسام الكلام والجملة الاسمية والفعلية والنواسخ",
+        "التوابع والحال والتمييز والعدد والاستثناء والشرط",
+        "الصرف والبلاغة (البيان والبديع والمعاني) والنصوص والأدب",
+        "درس آخر / موضوع محدد يدوياً"
+      ],
+      "اللغة الإنجليزية": [
+        "Grammar & Tenses (الأزمنة والقواعد)",
+        "Reading, Vocabulary & Academic Writing",
+        "Translation & Phonetics",
+        "درس آخر / موضوع محدد يدوياً"
+      ],
+      "البرمجة وعلوم الحاسب والمهارات الرقمية": [
+        "الخوارزميات وهياكل البيانات والبرمجة (Python / C++ / JS)",
+        "تطوير الويب وقواعد البيانات (SQL) والشبكات والذكاء الاصطناعي",
+        "درس آخر / موضوع محدد يدوياً"
+      ],
+      "الدراسات الإسلامية والاجتماعيات والقانون وإدارة الأعمال": [
+        "التوحيد والتفسير والحديث والفقه وأصول الفقه",
+        "التاريخ والجغرافيا والتربية الوطنية والأنظمة والقانون",
+        "المحاسبة والإدارة والاقتصاد والتمويل",
+        "درس آخر / موضوع محدد يدوياً"
+      ]
+    };
+
+    const MODE_CONFIG = {
+      solve: {
+        title: "الحل النموذجي المُدقّق خطوة بخطوة",
+        btn: "حل الواجب وتحقق من النتيجة",
+        placeholder: "اكتب سؤال الواجب أو المسألة هنا، أو الصق صورة الورقة (Ctrl+V)...",
+        instruction: `حل السؤال بدقة أكاديمية صارمة مطابقة للمنهج والدرس المحددين وفق الأقسام الخمسة:
+### 1. تحليل المعطيات والمطلوب
+### 2. القانون أو القاعدة أو المفهوم المعتمد في الدرس
+### 3. خطوات الحل بالتفصيل
+### 4. التحقق العكسي ومراجعة الوحدات والأرقام
+### 5. النتيجة النهائية`
+      },
+      summarize: {
+        title: "شرح وتلخيص الدرس أو المحاضرة",
+        btn: "شرح وتلخيص الدرس بالكامل",
+        placeholder: "اكتب عنوان الدرس أو الصق نص المحاضرة...",
+        instruction: `اشرح ولخّص الدرس أو المحاضرة بأسلوب أكاديمي واضح وشامل مع جدول لأهم المفاهيم وأمثلة توضيحية.`
+      },
+      quiz: {
+        title: "الاختبار التجريبي ونموذج الإجابة",
+        btn: "إنشاء اختبار تدريبي شامل على الدرس",
+        placeholder: "اكتب اسم الدرس أو الصق محتواه لإنشاء أسئلة اختبار عليه...",
+        instruction: `أنشئ اختباراً تدريبياً متكاملاً يغطي الدرس والمرحلة المحددين مع نموذج الإجابات الكامل.`
+      },
+      research: {
+        title: "المسودة الأكاديمية للبحث أو التقرير",
+        btn: "إعداد البحث أو التقرير الأكاديمي",
+        placeholder: "اكتب موضوع البحث أو التقرير ومحاوره...",
+        instruction: `أعدّ بحثاً أو تقريراً أكاديمياً منسقاً بلغة فصحى رصينة مع المقدمة والإشكالية والمحاور والخاتمة والمراجع.`
+      },
+      code: {
+        title: "تحليل الكود البرمجي والهندسي",
+        btn: "فحص وحل وشرح الكود الآن",
+        placeholder: "الصق الكود البرمجي أو اكتب المسألة البرمجية...",
+        instruction: `حلّل الكود أو المسألة البرمجية بدقة مع توضيح الأخطاء والكود الصحيح وشرح الخطوات.`
+      }
+    };
+
+    let currentMode = "solve";
+    let selectedImageBase64 = null;
+    let selectedImageMime = null;
+    let lastRawMarkdown = "";
+    let isDegMode = true;
+    let lastCalcResult = "0";
+
+    const els = {
+      toast: document.getElementById("toast"),
+      themeBtn: document.getElementById("themeBtn"),
+      apiSettingsBtn: document.getElementById("apiSettingsBtn"),
+      apiModal: document.getElementById("apiModal"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      apiKeyInput: document.getElementById("apiKeyInput"),
+      saveApiKeyBtn: document.getElementById("saveApiKeyBtn"),
+      modesBar: document.getElementById("modesBar"),
+      curriculumSelect: document.getElementById("curriculumSelect"),
+      levelSelect: document.getElementById("levelSelect"),
+      termSelect: document.getElementById("termSelect"),
+      subjectSelect: document.getElementById("subjectSelect"),
+      lessonSelect: document.getElementById("lessonSelect"),
+      customLessonInput: document.getElementById("customLessonInput"),
+      questionInput: document.getElementById("questionInput"),
+      uploadZone: document.getElementById("uploadZone"),
+      imageInput: document.getElementById("imageInput"),
+      previewWrap: document.getElementById("previewWrap"),
+      previewImg: document.getElementById("previewImg"),
+      removeImgBtn: document.getElementById("removeImgBtn"),
+      solveBtn: document.getElementById("solveBtn"),
+      demoBtn: document.getElementById("demoBtn"),
+      clearBtn: document.getElementById("clearBtn"),
+      resultCard: document.getElementById("resultCard"),
+      resultTitle: document.getElementById("resultTitle"),
+      loaderBox: document.getElementById("loaderBox"),
+      solutionBody: document.getElementById("solutionBody"),
+      copySolutionBtn: document.getElementById("copySolutionBtn"),
+      printSolutionBtn: document.getElementById("printSolutionBtn"),
+      historyList: document.getElementById("historyList"),
+      clearHistoryBtn: document.getElementById("clearHistoryBtn"),
+      angleModeBtn: document.getElementById("angleModeBtn"),
+      calcInput: document.getElementById("calcInput"),
+      calcOut: document.getElementById("calcOut"),
+      copyCalcBtn: document.getElementById("copyCalcBtn"),
+      calcPad: document.getElementById("calcPad")
+    };
+
+    function populateSubjects() {
+      els.subjectSelect.innerHTML = Object.keys(SUBJECTS_CATALOG)
+        .map((s) => `<option value="${s}">${s}</option>`)
+        .join("");
+      populateLessons();
+    }
+
+    function populateLessons() {
+      const lessons = SUBJECTS_CATALOG[els.subjectSelect.value] || ["درس محدد يدوياً"];
+      els.lessonSelect.innerHTML = lessons
+        .map((l) => `<option value="${l}">${l}</option>`)
+        .join("");
+    }
+
+    els.subjectSelect.addEventListener("change", populateLessons);
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => els.toast.classList.remove("show"), 2600);
+    }
+
+    function getApiKey() {
+      return (localStorage.getItem(API_KEY_STORAGE) || "").trim() || DEFAULT_ENV_KEY;
+    }
+
+    els.modesBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".mode-pill");
+      if (!btn) return;
+      document.querySelectorAll(".mode-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentMode = btn.dataset.mode;
+      const cfg = MODE_CONFIG[currentMode];
+      els.questionInput.placeholder = cfg.placeholder;
+      els.solveBtn.textContent = cfg.btn;
+      els.resultTitle.textContent = cfg.title;
+    });
+
+    els.themeBtn.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light-mode");
+      els.themeBtn.textContent = isLight ? "الوضع الليلي" : "الوضع النهاري";
+    });
+
+    els.apiSettingsBtn.addEventListener("click", () => {
+      els.apiKeyInput.value = localStorage.getItem(API_KEY_STORAGE) || "";
+      els.apiModal.classList.add("open");
+    });
+    els.closeModalBtn.addEventListener("click", () => els.apiModal.classList.remove("open"));
+    els.saveApiKeyBtn.addEventListener("click", () => {
+      const val = els.apiKeyInput.value.trim();
+      if (val) {
+        localStorage.setItem(API_KEY_STORAGE, val);
+        showToast("تم حفظ مفتاح API بنجاح");
+      } else {
+        localStorage.removeItem(API_KEY_STORAGE);
+        showToast("تم مسح المفتاح");
+      }
+      els.apiModal.classList.remove("open");
+    });
+
+    // الآلة الحاسبة العلمية
+    els.angleModeBtn.addEventListener("click", () => {
+      isDegMode = !isDegMode;
+      els.angleModeBtn.textContent = isDegMode ? "DEG" : "RAD";
+      evaluateCalculator();
+    });
+
+    function evaluateCalculator() {
+      const raw = els.calcInput.value.trim();
+      if (!raw) {
+        lastCalcResult = "0";
+        els.calcOut.textContent = "= 0";
+        return;
+      }
+      try {
+        const openCount = (raw.match(/\(/g) || []).length;
+        const closeCount = (raw.match(/\)/g) || []).length;
+        const balanced = raw + ")".repeat(Math.max(0, openCount - closeCount));
+
+        let expr = balanced
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/\^/g, "**")
+          .replace(/(\d+(?:\.\d+)?)%/g, "($1/100)")
+          .replace(/\bpi\b/gi, "Math.PI")
+          .replace(/\be\b/g, "Math.E")
+          .replace(/\bsqrt\(/g, "Math.sqrt(")
+          .replace(/\blog\(/g, "Math.log10(")
+          .replace(/\bln\(/g, "Math.log(")
+          .replace(/\babs\(/g, "Math.abs(");
+
+        expr = expr
+          .replace(/\bsin\(/g, isDegMode ? "_sinD(" : "Math.sin(")
+          .replace(/\bcos\(/g, isDegMode ? "_cosD(" : "Math.cos(")
+          .replace(/\btan\(/g, isDegMode ? "_tanD(" : "Math.tan(");
+
+        const checkClean = expr
+          .replace(/Math\.(PI|E|sqrt|log10|log|abs|sin|cos|tan)/g, "")
+          .replace(/_(sinD|cosD|tanD)/g, "");
+        if (/[^0-9+\-*/().,\s]/.test(checkClean)) throw new Error("INVALID");
+
+        const fn = new Function(
+          `"use strict";
+           const _sinD = (x) => Math.sin(x * Math.PI / 180);
+           const _cosD = (x) => Math.cos(x * Math.PI / 180);
+           const _tanD = (x) => {
+             if (Math.abs(x % 180) === 90) throw new Error("UNDEFINED");
+             return Math.tan(x * Math.PI / 180);
+           };
+           return (${expr});`
+        );
+
+        const result = fn();
+        if (typeof result !== "number" || !Number.isFinite(result)) throw new Error("MATH_ERR");
+        const formatted = Number(result.toPrecision(12)).toString();
+        lastCalcResult = formatted;
+        els.calcOut.textContent = `= ${formatted}`;
+      } catch {
+        els.calcOut.textContent = "خطأ في الصيغة";
+      }
+    }
+
+    els.calcPad.addEventListener("click", (e) => {
+      const btn = e.target.closest(".c-key");
+      if (!btn) return;
+      const ins = btn.dataset.ins;
+      const act = btn.dataset.act;
+
+      if (ins) {
+        const start = els.calcInput.selectionStart ?? els.calcInput.value.length;
+        const end = els.calcInput.selectionEnd ?? els.calcInput.value.length;
+        const val = els.calcInput.value;
+        els.calcInput.value = val.slice(0, start) + ins + val.slice(end);
+        els.calcInput.focus();
+        const cursor = start + ins.length;
+        els.calcInput.setSelectionRange(cursor, cursor);
+      } else if (act === "clear") {
+        els.calcInput.value = "";
+        lastCalcResult = "0";
+        els.calcOut.textContent = "= 0";
+      } else if (act === "back") {
+        els.calcInput.value = els.calcInput.value.slice(0, -1);
+      } else if (act === "eval") {
+        evaluateCalculator();
+      }
+    });
+
+    els.calcInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        evaluateCalculator();
+      }
+    });
+
+    els.copyCalcBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastCalcResult);
+        showToast(`تم نسخ الناتج: ${lastCalcResult}`);
+      } catch {
+        showToast("تعذر النسخ");
+      }
+    });
+
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith("image/")) {
+        showToast("يرجى اختيار ملف صورة صالح");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        selectedImageMime = file.type;
+        selectedImageBase64 = reader.result.split(",")[1];
+        els.previewImg.src = reader.result;
+        els.previewWrap.classList.add("active");
+        showToast("تم إرفاق الصورة بنجاح");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    els.uploadZone.addEventListener("click", () => els.imageInput.click());
+    els.imageInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+    });
+    els.uploadZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      els.uploadZone.classList.add("dragover");
+    });
+    els.uploadZone.addEventListener("dragleave", () => els.uploadZone.classList.remove("dragover"));
+    els.uploadZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      els.uploadZone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleImageFile(e.dataTransfer.files[0]);
+    });
+
+    window.addEventListener("paste", (e) => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          handleImageFile(item.getAsFile());
+          break;
+        }
+      }
+    });
+
+    els.removeImgBtn.addEventListener("click", () => {
+      selectedImageBase64 = null;
+      selectedImageMime = null;
+      els.imageInput.value = "";
+      els.previewImg.src = "";
+      els.previewWrap.classList.remove("active");
+    });
+
+    els.clearBtn.addEventListener("click", () => {
+      els.questionInput.value = "";
+      els.customLessonInput.value = "";
+      els.removeImgBtn.click();
+      els.resultCard.classList.remove("visible");
+    });
+
+    function renderSolution(markdownText) {
+      lastRawMarkdown = markdownText;
+      els.solutionBody.innerHTML = marked.parse(markdownText);
+
+      if (window.renderMathInElement) {
+        renderMathInElement(els.solutionBody, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      if (window.hljs) {
+        els.solutionBody.querySelectorAll("pre code").forEach((block) => {
+          hljs.highlightElement(block);
+        });
+      }
+    }
+
+    function loadHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveToHistory(meta, question, answer) {
+      const list = loadHistory();
+      list.unshift({
+        id: Date.now(),
+        meta,
+        question: question || "محتوى مرفق بصورة أو درس محدد",
+        answer
+      });
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 35)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = loadHistory();
+      if (list.length === 0) {
+        els.historyList.innerHTML = `<div style="font-size: 0.82rem; color: var(--text-secondary);">لا توجد جلسات محفوظة بعد.</div>`;
+        return;
+      }
+      els.historyList.innerHTML = list.map((item) => `
+        <div class="history-item" data-id="${item.id}">
+          <div class="history-meta">${item.meta}</div>
+          <div class="history-q">${item.question.replace(/</g, "&lt;")}</div>
+        </div>
+      `).join("");
+    }
+
+    els.historyList.addEventListener("click", (e) => {
+      const card = e.target.closest(".history-item");
+      if (!card) return;
+      const item = loadHistory().find((x) => String(x.id) === card.dataset.id);
+      if (!item) return;
+      els.questionInput.value = item.question;
+      els.resultCard.classList.add("visible");
+      els.loaderBox.classList.remove("active");
+      renderSolution(item.answer);
+      els.resultCard.scrollIntoView({ behavior: "smooth" });
+    });
+
+    els.clearHistoryBtn.addEventListener("click", () => {
+      localStorage.removeItem(HISTORY_KEY);
+      renderHistory();
+      showToast("تم مسح السجل");
+    });
+
+    // تجربة فورية بدون مفتاح API
+    els.demoBtn.addEventListener("click", () => {
+      const curriculum = els.curriculumSelect.value;
+      const level = els.levelSelect.value;
+      const subject = els.subjectSelect.value;
+      const lesson = els.customLessonInput.value.trim() || els.lessonSelect.value;
+      const q = els.questionInput.value.trim() || "أوجد قيمة x في المعادلة 2x + 6 = 14 وتحقق من الناتج";
+
+      const sampleMd = `### 1. تحليل المعطيات والمطلوب
+* **المنهج والمرحلة:** ${curriculum} — ${level}
+* **المادة والدرس:** ${subject} — ${lesson}
+* **النص المدخل:** \`${q.replace(/`/g, "")}\`
+
+### 2. القاعدة المعتمدة
+عزل المتغير عبر إجراء العمليات العكسية على طرفي المعادلة للحفاظ على توازنها.
+
+### 3. خطوات الحل بالتفصيل
+$$2x + 6 = 14$$
+$$2x = 14 - 6 = 8$$
+$$x = \\frac{8}{2} = 4$$
+
+### 4. التحقق العكسي
+بالتعويض عن $x = 4$ في المعادلة الأصلية: $2(4) + 6 = 8 + 6 = 14$ (متطابق تماماً).
+
+### 5. النتيجة النهائية
+> هذه معاينة فورية بدون مفتاح API. لإرسال أي سؤال حي أو صورة مباشرة، أدخل مفتاح Gemini API من زر **مفتاح API** بالأعلى.`;
+
+      els.resultCard.classList.add("visible");
+      els.loaderBox.classList.remove("active");
+      renderSolution(sampleMd);
+      saveToHistory(`${curriculum} • تجربة فورية`, q, sampleMd);
+      showToast("تم تشغيل المعاينة الفورية بنجاح");
+    });
+
+    els.solveBtn.addEventListener("click", async () => {
+      const question = els.questionInput.value.trim();
+      const customLesson = els.customLessonInput.value.trim();
+      const selectedLesson = els.lessonSelect.value;
+      const effectiveLesson = customLesson || selectedLesson;
+
+      if (!question && !selectedImageBase64 && !customLesson) {
+        showToast("اكتب سؤالك أو اسم الدرس أو ارفع صورة أولاً");
+        return;
+      }
+
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        els.apiModal.classList.add("open");
+        showToast("أدخل مفتاح API أو اضغط تجربة فورية");
+        return;
+      }
+
+      const curriculum = els.curriculumSelect.value;
+      const level = els.levelSelect.value;
+      const term = els.termSelect.value;
+      const subject = els.subjectSelect.value;
+      const modeCfg = MODE_CONFIG[currentMode];
+
+      const systemPrompt = `أنت "مُتقِن فيصل الشامل"، منصة أكاديمية وموسوعة تعليمية متكاملة من تطوير فيصل، تغطي جميع المناهج الدراسية والجامعية والفصول والدروس بلا استثناء.
+التزم بأقصى درجات الدقة العلمية، وعدم التخمين عند نقص المعطيات، وتقديم شرح مفصل ومرتب يتطابق حرفياً مع المنهج والمرحلة والدرس المحددين، واستخدم صيغ LaTeX للمعادلات ($...$ و $$...$$) وكتل الأكواد البرمجية الواضحة.`;
+
+      const userText = `المنهج / النظام التعليمي: ${curriculum}
+المرحلة / الصف / المستوى الدراسي: ${level}
+الفصل الدراسي: ${term}
+المادة / التخصص الدراسي: ${subject}
+الدرس / الموضوع: ${effectiveLesson}
+
+المطلوب تنفيذه:
+${modeCfg.instruction}
+
+النص / السؤال المدخل:
+${question || `اشرح وحل كل ما يتعلق بدرس "${effectiveLesson}" في مادة "${subject}" لمرحلة "${level}" (${curriculum}) بدقة شاملة.`}`;
+
+      const userParts = [{ text: userText }];
+      if (selectedImageBase64 && selectedImageMime) {
+        userParts.push({
+          inlineData: {
+            mimeType: selectedImageMime,
+            data: selectedImageBase64
+          }
+        });
+      }
+
+      els.solveBtn.disabled = true;
+      els.resultCard.classList.add("visible");
+      els.loaderBox.classList.add("active");
+      els.solutionBody.innerHTML = "";
+
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: "user", parts: userParts }],
+            generationConfig: {
+              temperature: 0.15,
+              thinkingConfig: { thinkingBudget: 4096 }
+            }
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error((data.error && data.error.message) || "تعذر الاتصال بالخادم");
+        }
+
+        const answerText = data?.candidates?.[0]?.content?.parts
+          ?.filter((p) => p.text)
+          .map((p) => p.text)
+          .join("\n") || "لم يتم استلام إجابة، حاول مرة أخرى.";
+
+        renderSolution(answerText);
+        saveToHistory(`${curriculum} • ${subject} • ${effectiveLesson}`, question || effectiveLesson, answerText);
+      } catch (err) {
+        els.solutionBody.innerHTML = `<p style="color: var(--danger); font-weight: 700;">حدث خطأ أثناء المعالجة: ${err.message}</p>`;
+      } finally {
+        els.loaderBox.classList.remove("active");
+        els.solveBtn.disabled = false;
+      }
+    });
+
+    els.copySolutionBtn.addEventListener("click", async () => {
+      if (!lastRawMarkdown) return;
+      try {
+        await navigator.clipboard.writeText(lastRawMarkdown);
+        showToast("تم نسخ الإجابة بالكامل");
+      } catch {
+        showToast("تعذر النسخ التلقائي");
+      }
+    });
+
+    els.printSolutionBtn.addEventListener("click", () => window.print());
+
+    populateSubjects();
+    renderHistory();
+  </script>
+</body>
+</html>
