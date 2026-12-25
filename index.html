@@ -2,14 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حلاوة أيّامي ♡</title>
 
-<title>إلى صاحبة أغسطس ♡</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Alexandria:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
-
 *{
     margin:0;
     padding:0;
@@ -17,555 +15,336 @@
 }
 
 body{
-    font-family:'Tajawal',sans-serif;
-    background:#fff3f5;
-    color:#58293a;
-    min-height:100vh;
+    background:#f9e9e8;
+    color:#62263d;
+    font-family:'Alexandria',sans-serif;
+    min-height:100svh;
+    display:grid;
+    place-items:center;
+    padding:25px 15px;
     overflow-x:hidden;
 }
 
-body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    background:
-    radial-gradient(circle at 20% 20%,#ffc9db,transparent 45%),
-    radial-gradient(circle at 90% 80%,#eebacf,transparent 45%),
-    linear-gradient(145deg,#fff9f6,#fbe7ed);
-    z-index:-2;
-}
-
-.container{
-    width:min(92%,520px);
-    margin:auto;
-    padding:45px 0;
+.card{
+    width:min(100%,460px);
+    background:#fffaf5;
+    border-radius:25px;
+    padding:15px;
     text-align:center;
     position:relative;
     z-index:2;
-}
-
-.english{
-    font-family:'Great Vibes',cursive;
-    font-size:48px;
-    color:#a23e61;
-    margin-bottom:10px;
-}
-
-.date{
-    letter-spacing:5px;
-    font-size:13px;
-    color:#a5647c;
-    margin-bottom:30px;
+    box-shadow:0 25px 75px #82244225;
+    animation:appear 1.3s ease;
 }
 
 .photo{
-    background:white;
-    padding:12px 12px 24px;
-    border-radius:5px;
-    width:85%;
-    margin:20px auto 40px;
-    transform:rotate(-4deg);
-    box-shadow:0 20px 55px #822e502e;
-    animation:float 5s ease-in-out infinite;
     position:relative;
-}
-
-.photo::before{
-    content:"";
-    position:absolute;
-    width:105px;
-    height:32px;
-    background:#eecba9a0;
-    top:-15px;
-    left:50%;
-    transform:translateX(-50%) rotate(5deg);
-    z-index:3;
+    overflow:hidden;
+    border-radius:17px;
+    background:#e6b9c2;
 }
 
 .photo img{
-    width:100%;
-    aspect-ratio:1/1;
-    object-fit:cover;
-    border-radius:3px;
     display:block;
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    animation:zoom 15s infinite alternate;
 }
 
-.photo p{
-    font-family:'Great Vibes',cursive;
-    font-size:30px;
-    margin-top:15px;
-    color:#963c5c;
+.photo::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent 45%,#53132a88);
 }
 
-@keyframes float{
-    0%,100%{
-        transform:rotate(-4deg) translateY(0);
-    }
-    50%{
-        transform:rotate(-2deg) translateY(-10px);
-    }
-}
-
-h1{
-    font-family:'Amiri',serif;
-    font-size:37px;
-    line-height:1.6;
-}
-
-.subtitle{
-    font-size:17px;
-    margin:15px 0;
-    color:#88536a;
-    line-height:2;
-}
-
-button{
-    background:linear-gradient(135deg,#b64a70,#7c294b);
-    border:none;
+.date{
+    position:absolute;
+    bottom:20px;
+    left:20px;
     color:white;
-    padding:17px 40px;
-    border-radius:50px;
-    font-size:18px;
-    font-family:'Tajawal',sans-serif;
-    cursor:pointer;
-    margin-top:20px;
-    box-shadow:0 12px 30px #a5396040;
-    transition:0.4s;
+    font:48px 'Great Vibes',cursive;
+    z-index:2;
+    direction:ltr;
 }
 
-button:hover{
-    transform:translateY(-5px);
-    box-shadow:0 15px 35px #a5396060;
+h1,h2{
+    font-family:'Aref Ruqaa',serif;
+    color:#912c50;
+    margin:20px 0;
 }
 
-button:active{
-    transform:scale(0.96);
-}
+h1{font-size:43px}
+h2{font-size:33px}
 
-.card{
-    background:#ffffffb8;
-    backdrop-filter:blur(20px);
-    border:1px solid #ffffff;
-    border-radius:30px;
-    box-shadow:0 20px 60px #7f25451c;
-    padding:35px 22px;
-    margin-top:25px;
-    animation:appear 1s ease;
-}
-
-@keyframes appear{
-    from{
-        opacity:0;
-        transform:translateY(35px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-
-.card h2{
-    font-family:'Amiri',serif;
-    font-size:31px;
-    color:#9d375b;
-    margin-bottom:20px;
-}
-
-.card p{
-    font-size:18px;
-    line-height:2.2;
-    font-weight:500;
-}
-
-.divider{
-    color:#bc6d89;
-    margin:25px 0;
-    font-size:21px;
-}
-
-.signature{
-    font-family:'Great Vibes',cursive;
-    font-size:50px;
-    margin-top:30px;
-    color:#9c345c;
+p{
+    font-size:16px;
+    line-height:2.25;
+    padding:0 12px;
+    font-weight:400;
 }
 
 .heart{
+    color:#bb4168;
+    font-size:30px;
+    margin:15px;
+    animation:beat 2s infinite;
+}
+
+button{
+    background:#892c4d;
+    color:white;
+    border:none;
+    border-radius:50px;
+    padding:16px 35px;
+    margin:20px 0;
+    font:15px 'Alexandria';
+    cursor:pointer;
+    transition:.4s;
+    box-shadow:0 10px 25px #892c4d35;
+}
+
+button:hover{
+    transform:translateY(-4px);
+    background:#b34368;
+}
+
+#letter{
+    display:none;
+    animation:appear 1.4s;
+}
+
+.line{
+    height:1px;
+    width:75%;
+    margin:28px auto;
+    background:linear-gradient(
+    90deg,transparent,#dc9eb2,transparent);
+}
+
+.signature{
+    font:52px 'Great Vibes',cursive;
+    margin:25px auto;
+    direction:ltr;
+}
+
+.floating{
     position:fixed;
-    bottom:-50px;
-    color:#c74d78;
+    bottom:-40px;
+    color:#c56a8c;
     pointer-events:none;
-    animation:fly linear forwards;
-    z-index:-1;
+    animation:rise 10s linear forwards;
 }
 
-@keyframes fly{
-    0%{
-        transform:translateY(0) rotate(0);
-        opacity:0;
-    }
-    30%{
-        opacity:0.4;
-    }
-    100%{
-        transform:translateY(-120vh) rotate(180deg);
-        opacity:0;
-    }
+@keyframes rise{
+    0%{opacity:0;transform:translateY(0)}
+    30%{opacity:.4}
+    100%{opacity:0;transform:translateY(-115vh) rotate(180deg)}
 }
 
-.big-heart{
-    font-size:55px;
-    color:#b53b66;
-    animation:beat 1.5s infinite;
-    margin:25px;
+@keyframes appear{
+    from{opacity:0;transform:translateY(25px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes zoom{
+    to{transform:scale(1.12)}
 }
 
 @keyframes beat{
-    0%,100%{
-        transform:scale(1);
-    }
-    50%{
-        transform:scale(1.15);
-    }
-}
-
-.footer{
-    color:#9b657b;
-    font-size:13px;
-    margin-top:40px;
-    letter-spacing:2px;
-}
-
-[hidden]{
-    display:none!important;
-}
-
-@media(max-width:480px){
-
-    .english{
-        font-size:42px;
-    }
-
-    h1{
-        font-size:31px;
-    }
-
-    .card p{
-        font-size:17px;
-    }
-
-    .card{
-        padding:30px 17px;
-    }
+    50%{transform:scale(1.15)}
 }
 
 @media(prefers-reduced-motion:reduce){
-    *{
-        animation:none!important;
-        transition:none!important;
-    }
+    *{animation:none!important}
 }
-
 </style>
 </head>
 
 <body>
 
-<main class="container">
-
-<section id="home">
-
-<div class="english">
-For Someone Special
-</div>
-
-<div class="date">
-05 — AUGUST
-</div>
-
-<div class="photo">
-
-<img
-src="https://wallpapers4screen.com/Uploads/5-2-2026/100030/thumb2-pink-tulips-4k-minimalism-pink-paper-spring-flowers.jpg"
-alt="باقة توليب وردية"
-onerror="this.hidden=true;
-document.getElementById('flowers').hidden=false;">
-
-<div id="flowers" hidden
-style="font-size:90px;padding:60px 0">
-🌷
-</div>
-
-<p>My August ♡</p>
-
-</div>
-
-<h1>
-يا زين خمسة أغسطس
-</h1>
-
-<p class="subtitle">
-تدرين وش كثر بخاطري كلام لك؟
-<br>
-هالمرة خلّيت الكلام على هيئة هدية.
-</p>
-
-<button onclick="showPage('first')">
-افتحي هديتك ♡
-</button>
-
-</section>
-
-<!-- الرسالة الأولى -->
-
-<section id="first" hidden>
-
 <div class="card">
 
-<div class="big-heart">♡</div>
+    <div class="photo">
 
-<h2>تدرين وش كثر أعزّك؟</h2>
+        <img
+        src="https://i.pinimg.com/736x/1e/b7/1d/1eb71d068cf26196bd3dd5e897bcefea.jpg"
+        alt="ورد وسماء">
 
-<p>
-يا بنت والله لو إن الغلا ينشاف،
-كان وفّرت على نفسي كل هالكتابة.
-<br><br>
-كان وريتك وش كثر لك بخاطري،
-ووش كثر أفرح بطاريك،
-ووش كثر تعجبني سوالفك
-حتى لو تعيدينها عشرين مرّة.
-<br><br>
-تدرين وش أكثر شيء يعجبني فيك؟
-إنّك على طبيعتك،
-بضحكتك وبعفويتك،
-وبكل تفاصيلك اللي يمكن
-ما قد انتبهتي لها.
-<br><br>
-وأشهد بالله إنّ خمسة أغسطس
-له معزّة بخاطري،
-وكل ما مرّني هالتاريخ
-تذكّرت أول سوالفنا وابتسمت.
-</p>
+        <div class="date">August 05</div>
 
-<div class="divider">─── ♡ ───</div>
+    </div>
 
-<button onclick="showPage('second')">
-وباقي بخاطري كلام
-</button>
+    <h1>يا حلاوة أيّامي</h1>
 
-</div>
+    <p>
+        لو قالوا لي اختار من الدنيا وردة،
+        <br>
+        قلت لهم أعرف وحدة أحلى من الورد.
+    </p>
 
-</section>
+    <div class="heart">♡</div>
 
-<!-- الرسالة الثانية -->
+    <button onclick="openGift(this)">
+        خذي نصيبك من الدلال 🎀
+    </button>
 
-<section id="second" hidden>
+    <div id="letter">
 
-<div class="card">
+        <h2>يا زين هالبنت</h2>
 
-<h2>وبيني وبينك كلمة حق</h2>
+        <p>
+            يا بنت بالله من وين لك هالقبول؟
+            <br><br>
+            حتى الكلام العادي لا قلتيه
+            صار له طعم ثاني.
+            <br><br>
+            وحتى اسمك، وهو كم حرف،
+            مدري وش حاطّين فيه
+            عشان كل ما شفته أبتسم.
+            <br><br>
+            يا حلوك ويا حلو حظّي يوم عرفتك.
+        </p>
 
-<p>
-أنا أدري إنّي غلطت،
-وأدري إنّ بعض تصرّفاتي تعبتك.
-<br><br>
-ويمكن من كثر ما كنت أبيك تفهميني،
-نسيت إنّي أقعد وأسمعك زين.
-<br><br>
-وحقّك عليّ عن كل مرّة
-قلتِ إنّك متضايقة
-وأنا انشغلت أبرّر لنفسي.
-<br><br>
-وحقّك عليّ عن كل مرّة
-كان ودّك براحتك
-وأنا كثّرت عليك بالسؤال.
-<br><br>
-ترى المحبّة ما تعطيني الحق
-إني أضغط عليك،
-ولا إنّي أقرّر عنك وش تبين.
-<br><br>
-وأنا أعتذر لك من خاطري،
-وأعرف إنّ الاعتذار الحقيقي
-يبان بالأفعال قبل الكلام.
-</p>
+        <div class="line"></div>
 
-<div class="divider">✦</div>
+        <h2>يا كثر شوقي لك</h2>
 
-<button onclick="showPage('third')">
-وهذي قصيدة لك
-</button>
+        <p>
+            تدرين وش أغرب شيء في شوقي لك؟
+            <br><br>
+            إنّي أشتاق لسوالفك
+            وأنا توّي مخلّص سوالف معك.
+            <br><br>
+            وأقول وش بقى ما قلناه؟
+            وألقى بخاطري ألف سالفة جديدة.
+            <br><br>
+            وأحيانًا ما عندي سالفة أصلًا،
+            بسّ ودي أسمع وش عندك.
+        </p>
 
-</div>
+        <div class="heart">♥</div>
 
-</section>
+        <h2>على طاري الغزل</h2>
 
-<!-- القصيدة -->
+        <p>
+            يا زينها لا دلّعتني بحروفها
+            <br>
+            ويا زينها لا ضحكت وسط الكلام
+            <br><br>
+            لها من الحلا ما يكفّي وصوفها
+            <br>
+            ولها من الغلا قدرٍ تعدّى المقام
+            <br><br>
+            وإن مرّ طاريها تبسّمت دون شعور
+            <br>
+            كأنّها مرّت وسلّمت من زحام.
+        </p>
 
-<section id="third" hidden>
+        <div class="line"></div>
 
-<div class="card">
+        <h2>يا مدلّلة أغسطس</h2>
 
-<h2>لك من قصيدي</h2>
+        <p>
+            يا حظّ أغسطس فيك،
+            ويا حظّ الخامس من بين أيّامه.
+            <br><br>
+            والله لو يدرون باقي الشهور
+            وش جاب لي أغسطس،
+            كان زعلوا من حظّه.
+        </p>
 
-<p>
-يا بنت لو للغلا صوتٍ يناديك
-<br>
-كان سمعتي من غلا قلبي علوم
-<br><br>
+        <div class="line"></div>
 
-ويا كثر ما مرّت عليّ طواريك
-<br>
-وأنا وسط خلق الله سرحان وأهوم
-<br><br>
+        <h2>يا ربّ دلّلها بعطاياك</h2>
 
-ويا كثر ما قلت يا ربّي يخليك
-<br>
-ويجعل نصيبك من هالدنيا يدوم
-<br><br>
+        <p>
+            يا رب هالبنت بالذات،
+            عطها من الفرح فوق ما تخيّلت،
+            وفوق ما تمنّت، وفوق ما دعت.
+            <br><br>
+            يا رب كل ما قالت بخاطرها
+            يا ليت،
+            بشّرها بأجمل من اللي كانت تبيه.
+            <br><br>
+            ويا رب ارزقها خبرٍ من كثر حلاته
+            تقراه عشر مرّات،
+            وكل مرّة تضحك كأنّها أول مرّة.
+            <br><br>
+            ويا رب اكتب لها أيامٍ
+            إذا تذكّرتها عقب سنين
+            ابتسمت وقالت يا زينها من أيام.
+            <br><br>
+            يا رب اجعل حظّها حلو مثل روحها،
+            وأيّامها حلوة مثل ضحكتها،
+            ودنياها أزين من كل أحلامها.
+        </p>
 
-عسى الفرح من كل صوبٍ يوافيك
-<br>
-وعسى عيونك ما تعرف الهموم
-<br><br>
+        <div class="heart">♡</div>
 
-وإن كان لي ذنبٍ بخاطرك يؤذيك
-<br>
-فالعذر منّي دون تبرير ولوم
-<br><br>
+        <h2>وباقي كلمة</h2>
 
-ويبقى لك التقدير والغلا وأمانيك
-<br>
-عسى الله يحقّقها لك بيوم
-</p>
+        <p>
+            أحبّك،
+            <br>
+            وأحبّ كل صدفة جابت لي طاريك،
+            <br>
+            وأحبّ من بين أيّام السنة
+            يوم خمسة أغسطس،
+            <br>
+            على شانك إنتي بالذات.
+        </p>
 
-<div class="divider">─── ♥ ───</div>
+        <div class="signature">
+            Faisal ♡
+        </div>
 
-<button onclick="showPage('last')">
-آخر شيء بخاطري
-</button>
-
-</div>
-
-</section>
-
-<!-- الرسالة الأخيرة -->
-
-<section id="last" hidden>
-
-<div class="card">
-
-<div class="english">
-A Little Prayer
-</div>
-
-<h2>دعوة من خاطر فيصل</h2>
-
-<p>
-يا رب إنّي ما أدري وش مخبّية لها الأيام،
-بس أدري إنّك أرحم بها منّي ومن كل أحد.
-<br><br>
-يا رب لا تضيق عليها دنياك،
-ولا ينكسر لها خاطر،
-ولا تنام وفي صدرها شيء يوجعها.
-<br><br>
-يا رب كل أمنية قالتها بينها وبين نفسها،
-وكل دعوة ما سمعها غيرك،
-بشّرها فيها من حيث ما تحتسب.
-<br><br>
-وعسى ضحكتها اللي أحبّها
-ما تفارق وجهها،
-وعسى أيّامها الجاية
-أجمل من كل اللي تمنّته.
-</p>
-
-<div class="divider">─── ♡ ───</div>
-
-<p>
-ما عليك تردّين على هالهدية،
-ولا أبي منك أي شيء مقابلها.
-<br>
-يكفيني إنّي قلت اللي بخاطري،
-وأتمنى لك الخير وين ما كنتي.
-</p>
-
-<div class="signature">
-Faisal
-</div>
-
-<div class="big-heart">♥</div>
-
-<button onclick="showPage('home')">
-العودة للبداية
-</button>
+    </div>
 
 </div>
-
-</section>
-
-<div class="footer">
-MADE BY FAISAL • 05 AUGUST
-</div>
-
-</main>
 
 <script>
 
-const pages = [
-    "home",
-    "first",
-    "second",
-    "third",
-    "last"
-];
+function openGift(button){
 
-function showPage(pageId){
+    const letter=document.getElementById("letter");
 
-    pages.forEach(id => {
+    button.style.display="none";
 
-        document.getElementById(id).hidden =
-        id !== pageId;
+    letter.style.display="block";
 
+    letter.scrollIntoView({
+        behavior:"smooth",
+        block:"start"
     });
 
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
-    });
-
-    for(let i=0;i<15;i++){
-
-        setTimeout(createHeart,i*100);
-
+    for(let i=0;i<20;i++){
+        setTimeout(createHeart,i*120);
     }
 }
 
 function createHeart(){
 
-    if(window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches) return;
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return;
 
-    const heart=document.createElement("div");
+    const item=document.createElement("span");
 
-    heart.className="heart";
+    const shapes=["♡","✿","♥","✧","❀"];
 
-    const shapes=["♡","♥","✧","✦"];
+    item.className="floating";
 
-    heart.textContent=
+    item.textContent=
     shapes[Math.floor(Math.random()*shapes.length)];
 
-    heart.style.left=Math.random()*95+"vw";
+    item.style.left=Math.random()*95+"%";
 
-    heart.style.fontSize=
-    Math.random()*22+12+"px";
+    item.style.fontSize=Math.random()*20+12+"px";
 
-    heart.style.animationDuration=
-    Math.random()*5+6+"s";
+    document.body.appendChild(item);
 
-    document.body.appendChild(heart);
-
-    setTimeout(()=>heart.remove(),12000);
-
+    setTimeout(()=>item.remove(),10000);
 }
 
 setInterval(createHeart,850);
